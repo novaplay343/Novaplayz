@@ -644,7 +644,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 
       <div style="font-size:13px;color:#c084fc;margin-bottom:14px;" id="channelDesc">No description</div>
 
-      <!-- Only shown when viewing OWN channel -->
       <div id="channelOwnerActions" style="display:none;gap:10px;margin-bottom:18px;">
         <button class="account-row" style="flex:1;justify-content:center;margin:0;" onclick="showToast('Analytics coming soon')">
           <i class="fas fa-chart-bar row-icon"></i><span>Analytics</span>
@@ -798,7 +797,7 @@ const CLOUDINARY_CLOUD = "knausqam";
 const CLOUDINARY_PRESET = "Nova_upload";
 const GOOGLE_WEB_CLIENT_ID = "";
 
-/* ===== ADSTERRA CONFIG (from your scripts) ===== */
+/* ===== ADSTERRA CONFIG ===== */
 const NOVA_ADS = {
   adsterraCode: `
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;text-align:center;font-family:sans-serif;">
@@ -863,13 +862,12 @@ let pendingShared = null;
 let adResolve = null;
 let adTimer = null;
 let adActive = false;
-let pendingDpDataUrl = null;
 
 const LS_COMMENTS = "nova_comments";
 const LS_COMMENT_LIKES = "nova_comment_likes";
 const LS_HISTORY = "nova_history";
 
-/* ===== BAD WORDS / ABUSE FILTER ===== */
+/* ===== BAD WORDS FILTER ===== */
 const BAD_WORDS = [
   "fuck","shit","bitch","asshole","cunt","dick","pussy","whore","slut","bastard",
   "sex","porn","nude","naked","xxx","rape","molest","blowjob","handjob","cum",
@@ -933,7 +931,7 @@ function getDpUrl(authorId) {
   if (!authorId) return null;
   return localStorage.getItem("nova_dp_" + authorId) || null;
 }
-function avatarHTML(authorId, authorName, sizeClass) {
+function avatarHTML(authorId, authorName) {
   const dp = getDpUrl(authorId);
   if (dp) return `<img src="${escapeHTML(dp)}" alt="">`;
   return getInitials(authorName);
@@ -947,7 +945,6 @@ function thumbHTML(post) {
   return `<div style="width:100%;height:100%;background:linear-gradient(135deg,#9333ea,#2a0e5a);display:flex;align-items:center;justify-content:center;color:#c084fc;font-size:30px;"><i class="fas fa-play-circle"></i></div>`;
 }
 
-/* ===== INJECT SOCIAL BAR SCRIPT ===== */
 function injectSocialBarAd() {
   if (document.getElementById("novaSocialBarScript")) return;
   const s = document.createElement("script");
@@ -956,8 +953,6 @@ function injectSocialBarAd() {
   s.src = NOVA_ADS.socialBarScript;
   document.body.appendChild(s);
 }
-
-/* ===== INJECT HOME BANNER AD ===== */
 function injectHomeBannerAd() {
   const slot = document.getElementById("homeBannerAdSlot");
   if (!slot || slot.dataset.loaded === "1") return;
@@ -1387,7 +1382,6 @@ function updateShortsNovasBtn() {
   }
 }
 
-/* tap layer + swipe */
 (function initShortsTapAndSwipe() {
   const layer = document.getElementById("shortsTapLayer");
   let startY = 0;
@@ -1498,7 +1492,6 @@ function openWatchPage(postId) {
   loadWatchRelated(post);
   addToHistory(postId, "video");
 
-  /* Views: count after 50% watched */
   videoHalfWatched[postId] = false;
   const onTimeUpdate = () => {
     if (!videoHalfWatched[postId] && video.duration && video.duration > 0) {
@@ -1515,7 +1508,6 @@ function openWatchPage(postId) {
   };
   video.addEventListener("timeupdate", onTimeUpdate);
 
-  /* Ads before video + midroll (if >=15min) + postroll */
   if (NOVA_ADS.adsterraCode && post.mediaURL) {
     showAd().then(() => {
       video.src = post.mediaURL;
@@ -1699,7 +1691,6 @@ function renderChannelPage() {
   document.getElementById("channelNovas").textContent =
     novasCount + " Novas · " + posts.length + " videos";
 
-  /* Only show Analytics & Edit Channel when viewing OWN channel */
   const ownerBox = document.getElementById("channelOwnerActions");
   if (currentUser && currentUser.uid === currentChannelId) ownerBox.style.display = "flex";
   else ownerBox.style.display = "none";
@@ -1881,7 +1872,6 @@ function handleDpSelect(e) {
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      /* Auto 1:1 square crop */
       const size = Math.min(img.width, img.height);
       const canvas = document.createElement("canvas");
       canvas.width = 300; canvas.height = 300;
@@ -1890,7 +1880,6 @@ function handleDpSelect(e) {
       const sy = (img.height - size) / 2;
       ctx.drawImage(img, sx, sy, size, size, 0, 0, 300, 300);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-      pendingDpDataUrl = dataUrl;
       if (currentUser) localStorage.setItem("nova_dp_" + currentUser.uid, dataUrl);
       document.getElementById("editChannelAvatar").innerHTML = `<img src="${dataUrl}" alt="">`;
       updateAccountUI();
@@ -2345,7 +2334,7 @@ function clearMediaSelection() {
   document.getElementById("publishBtn").disabled = true;
 }
 
-/* ===== AUTO 16:9 CROP FOR IMAGES ===== */
+/* ===== AUTO 16:9 CROP ===== */
 function cropImageTo16x9(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -2357,7 +2346,6 @@ function cropImageTo16x9(file) {
         const canvas = document.createElement("canvas");
         canvas.width = targetW; canvas.height = targetH;
         const ctx = canvas.getContext("2d");
-        /* Cover crop to fill 16:9 */
         const targetRatio = targetW / targetH;
         const srcRatio = img.width / img.height;
         let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -2403,14 +2391,10 @@ async function publishPost() {
   const title = document.getElementById("uploadTitle").value.trim();
   const desc = document.getElementById("uploadDesc").value.trim();
   if (!title) { showToast("Enter a title"); return; }
-
-  /* 1. Bad words / sexual content filter */
   if (containsBadWords(title) || containsBadWords(desc)) {
     showToast("Upload blocked: inappropriate or adult content");
     return;
   }
-
-  /* 2. Copyright / duplicate check */
   if (isDuplicatePost(title, desc, currentUser.uid)) {
     showToast("Copyright: This video already exists on NovaPlayz");
     return;
@@ -2424,24 +2408,17 @@ async function publishPost() {
 
   try {
     let fileToUpload = selectedMediaFile;
-    /* 3. Auto 16:9 crop for images */
     if (selectedMediaFile.type.startsWith("image/")) {
-      try {
-        fileToUpload = await cropImageTo16x9(selectedMediaFile);
-      } catch (e) {
-        /* fallback to original if crop fails */
-        fileToUpload = selectedMediaFile;
-      }
+      try { fileToUpload = await cropImageTo16x9(selectedMediaFile); }
+      catch (e) { fileToUpload = selectedMediaFile; }
     }
-
     const mediaURL = await uploadToCloudinary(fileToUpload, pct => { progressFill.style.width = pct + "%"; });
     let thumbnailURL = "";
     if (selectedMediaFile.type.startsWith("video/")) {
       thumbnailURL = await generateVideoThumbnail16x9(selectedMediaFile);
     } else {
-      thumbnailURL = mediaURL; /* image already 16:9 */
+      thumbnailURL = mediaURL;
     }
-
     const postData = {
       title: title, description: desc,
       type: selectedPostType, mediaURL: mediaURL, thumbnailURL: thumbnailURL,
@@ -2498,7 +2475,6 @@ function generateVideoThumbnail16x9(file) {
         const canvas = document.createElement("canvas");
         canvas.width = 1280; canvas.height = 720;
         const ctx = canvas.getContext("2d");
-        /* Cover crop to 16:9 */
         const targetRatio = 16 / 9;
         const srcRatio = (video.videoWidth || 640) / (video.videoHeight || 360);
         let sx = 0, sy = 0, sw = video.videoWidth || 640, sh = video.videoHeight || 360;
@@ -2678,7 +2654,9 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) close
   function badgeExists() {
     if (document.querySelector('[id*="netlify" i], [class*="netlify" i]')) return true;
     const all = document.querySelectorAll("body > *");
-    for (let i = 0; i < all.length; i++) if (isNetlifyBadgeEl(all[i])) return true;
+    for (let i = 0; i < all.length; i++) {
+      if (isNetlifyBadgeEl(all[i])) return true;
+    }
     return false;
   }
   function showHintOnce() {
@@ -2697,9 +2675,14 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) close
     };
     box.querySelector(".nbh-close").addEventListener("click", close);
   }
-  function checkBadge() { if (badgeExists()) showHintOnce(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", checkBadge);
-  else checkBadge();
+  function checkBadge() {
+    if (badgeExists()) showHintOnce();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", checkBadge);
+  } else {
+    checkBadge();
+  }
   setTimeout(checkBadge, 800);
   setTimeout(checkBadge, 2000);
   setTimeout(checkBadge, 4000);
