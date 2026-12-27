@@ -14,33 +14,27 @@ video::-webkit-media-controls-download-button{display:none!important}
 .hidden{display:none!important}
 #app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 
-/* LOGIN */
 #loginScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 22px;text-align:center}
 .logo{font-size:44px;font-weight:800;background:linear-gradient(135deg,#c084fc,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px}
 .tagline{font-size:15px;color:#c084fc;margin-top:8px;margin-bottom:56px;opacity:.9}
-.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:310px;padding:15px 20px;background:#fff;color:#1a1a1a;border:none;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.4);transition:transform .15s}
-.google-btn:active{transform:scale(.97)}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:310px;padding:15px 20px;background:#fff;color:#1a1a1a;border:none;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.4)}
 .google-btn img{width:22px;height:22px}
 #loginMessage{margin-top:18px;color:#ff6b6b;font-size:13px;max-width:320px;line-height:1.4}
 
-/* SETUP */
 #setupScreen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px}
 .setup-title{font-size:24px;font-weight:700;color:#c084fc;margin-bottom:6px}
 .setup-subtitle{font-size:13px;color:#a78bfa;margin-bottom:30px}
 .setup-input{width:100%;max-width:340px;padding:14px 16px;margin-bottom:14px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.3);border-radius:12px;color:#fff;font-size:15px;outline:none}
-.setup-input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,.2)}
+.setup-input:focus{border-color:#c084fc}
 .setup-input::placeholder{color:rgba(255,255,255,.35)}
 .continue-btn{width:100%;max-width:340px;padding:14px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
-.continue-btn:active{transform:scale(.98)}
 .skip-link{margin-top:18px;color:#a78bfa;font-size:13px;cursor:pointer;text-decoration:underline;background:none;border:none}
 
-/* MAIN */
 #mainApp{display:none}
 .header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;z-index:120;background:rgba(24,9,46,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(192,132,252,.12)}
 .header-logo{font-size:21px;font-weight:800;background:linear-gradient(135deg,#c084fc,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .header-icons{display:flex;gap:10px;align-items:center}
 .header-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(192,132,252,.12);color:#c084fc;font-size:15px;cursor:pointer;border:none}
-.header-icon:active{background:rgba(192,132,252,.3)}
 .search-bar{margin:12px 16px;display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:12px;padding:11px 14px;gap:10px;cursor:pointer}
 .search-bar i{color:#a78bfa;font-size:14px}
 .search-bar span{color:rgba(255,255,255,.4);font-size:13px}
@@ -51,13 +45,11 @@ video::-webkit-media-controls-download-button{display:none!important}
 .empty-state p{font-size:13px;line-height:1.5}
 .home-banner-ad{margin:10px 16px;display:flex;justify-content:center;align-items:center;min-height:50px;background:rgba(255,255,255,.03);border-radius:10px;overflow:hidden}
 
-/* SHORTS ROW */
 .shorts-row{display:flex;gap:10px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
 .short-card{flex-shrink:0;width:112px;height:200px;border-radius:14px;overflow:hidden;position:relative;background:#1a0a30;cursor:pointer;border:1px solid rgba(192,132,252,.2)}
 .short-card video,.short-card img{width:100%;height:100%;object-fit:cover;display:block}
 .short-card .short-play{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;padding:4px 8px;border-radius:20px;font-size:10px;display:flex;align-items:center;gap:4px}
 
-/* FEED */
 .feed{padding:0 16px}
 .feed-card{background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.12);border-radius:16px;margin-bottom:16px;overflow:hidden}
 .feed-card-header{display:flex;align-items:center;gap:10px;padding:12px 14px}
@@ -78,18 +70,15 @@ video::-webkit-media-controls-download-button{display:none!important}
 .action-btn.liked{color:#ff2e4d}
 .action-btn.saved{color:#c084fc}
 
-/* HEART */
 .heart-anim{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);color:#ff2e4d;font-size:64px;pointer-events:none;animation:heartPop .6s ease-out forwards;z-index:20}
 @keyframes heartPop{0%{transform:translate(-50%,-50%) scale(0);opacity:1}50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 
-/* BOTTOM NAV — fixed cleanly, no Netlify offset */
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;justify-content:space-around;align-items:center;padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 10px) 0;background:rgba(24,9,46,.98);backdrop-filter:blur(12px);border-top:1px solid rgba(192,132,252,.15);z-index:130}
 .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:rgba(255,255,255,.45);font-size:10px;cursor:pointer;padding:4px 8px;position:relative;flex:1}
 .nav-item i{font-size:19px}
 .nav-item.active{color:#c084fc}
 .nav-badge{position:absolute;top:0;right:16px;background:#ff2e4d;color:#fff;font-size:8px;font-weight:700;min-width:14px;height:14px;border-radius:7px;display:none;align-items:center;justify-content:center;padding:0 3px}
 
-/* SHORTS PLAYER */
 #shortsPlayer{display:none;position:fixed;inset:0;background:#000;z-index:500}
 .shorts-video-container{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .shorts-video-container video{width:100%;height:100%;object-fit:contain;background:#000}
@@ -111,7 +100,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .shorts-title{font-size:14px;color:rgba(255,255,255,.88);margin-bottom:4px;line-height:1.3}
 .shorts-meta{font-size:12px;color:rgba(255,255,255,.6)}
 
-/* WATCH PAGE */
 #watchPage{display:none;position:fixed;inset:0;background:linear-gradient(180deg,#2a0e5a 0%,#18092e 50%,#0a0414 100%);z-index:400;overflow-y:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 .watch-sticky-player{position:sticky;top:0;z-index:10;background:#000}
 .watch-player{width:100%;aspect-ratio:16/9;background:#000}
@@ -132,21 +120,20 @@ video::-webkit-media-controls-download-button{display:none!important}
 .watch-section-title{font-size:14px;font-weight:700;color:#c084fc;margin-bottom:10px;margin-top:6px}
 .shorts-horizontal{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;scrollbar-width:none;padding-bottom:4px}
 .shorts-horizontal .short-card{width:104px;height:185px}
-.more-video-card{display:flex;gap:12px;margin-bottom:12px;cursor:pointer;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;border:1px solid rgba(192,132,252,.12)}
+.more-video-card{display:flex;gap:12px;margin-bottom:12px;cursor:pointer;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;border:1px solid rgba(192,132,252,.12);position:relative}
 .more-video-thumb{width:138px;aspect-ratio:16/9;background:#1a0a30;flex-shrink:0;overflow:hidden}
 .more-video-thumb video,.more-video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.more-video-info{flex:1;padding:8px 10px 8px 0;min-width:0}
+.more-video-info{flex:1;padding:8px 34px 8px 0;min-width:0;position:relative}
 .more-video-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-video-author{font-size:11px;color:#a78bfa}
+.three-dots-btn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5}
 
-/* SUB PAGES */
 .sub-page{display:none;padding:16px;min-height:100vh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 .page-header{display:flex;align-items:center;gap:12px;padding:10px 0;margin-bottom:14px}
 .page-back{width:36px;height:36px;border-radius:50%;background:rgba(192,132,252,.12);color:#c084fc;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0}
 .page-title{flex:1;font-size:18px;font-weight:700;color:#fff}
 .clear-btn{background:rgba(255,46,77,.15);color:#ff2e4d;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
 
-/* ACCOUNT */
 .account-header{display:flex;flex-direction:column;align-items:center;padding:18px 0 24px}
 .account-avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#c084fc);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;margin-bottom:10px;overflow:hidden}
 .account-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -154,7 +141,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .account-handle{font-size:13px;color:#a78bfa}
 .account-menu{margin-top:8px}
 .account-row{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:8px;cursor:pointer;border:1px solid rgba(192,132,252,.1);width:100%;text-align:left;color:#fff}
-.account-row:active{background:rgba(192,132,252,.15)}
 .account-row i.row-icon{width:24px;text-align:center;color:#c084fc;font-size:16px;flex-shrink:0}
 .account-row span{flex:1;font-size:14px;font-weight:500}
 .account-row .arrow{color:#a78bfa;font-size:12px}
@@ -170,11 +156,9 @@ video::-webkit-media-controls-download-button{display:none!important}
 .recent-short-thumb{width:58px;height:103px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#1a0a30;cursor:pointer}
 .recent-short-thumb video,.recent-short-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* HISTORY */
 .history-long-item{display:flex;gap:10px;margin-bottom:10px;cursor:pointer;align-items:center;background:rgba(255,255,255,.04);border-radius:12px;padding:8px;border:1px solid rgba(192,132,252,.1)}
 .history-remove{background:none;border:none;color:#ff2e4d;font-size:15px;cursor:pointer;padding:8px;flex-shrink:0}
 
-/* UPLOAD */
 #uploadModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:700;align-items:flex-end;justify-content:center}
 #uploadModal.open{display:flex}
 .upload-sheet{width:100%;max-width:520px;max-height:88vh;background:#1a0a30;border-radius:20px 20px 0 0;padding:20px;overflow-y:auto;border-top:1px solid rgba(192,132,252,.2);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
@@ -201,7 +185,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .publish-btn{width:100%;padding:14px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
 .publish-btn:disabled{opacity:.45;cursor:not-allowed}
 
-/* MEDIA PICKER */
 #mediaPicker{display:none;position:fixed;inset:0;background:#0a0414;z-index:800;flex-direction:column}
 #mediaPicker.open{display:flex}
 .media-picker-header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid rgba(192,132,252,.15)}
@@ -219,7 +202,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .picker-confirm{background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff}
 .picker-cancel{background:rgba(255,255,255,.08);color:#a78bfa}
 
-/* SHARE */
 #shareSheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:750;align-items:flex-end;justify-content:center}
 #shareSheet.open{display:flex}
 .share-sheet-content{width:100%;max-width:520px;background:#1a0a30;border-radius:20px 20px 0 0;padding:20px;border-top:1px solid rgba(192,132,252,.2);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
@@ -230,7 +212,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .share-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;color:#a78bfa;font-size:10px;cursor:pointer}
 .share-icon-circle{width:46px;height:46px;border-radius:50%;background:rgba(192,132,252,.12);display:flex;align-items:center;justify-content:center;font-size:19px;color:#c084fc}
 
-/* COMMENTS DRAWER */
 .comments-drawer{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:520px;max-height:72vh;background:#1a0a30;border-radius:20px 20px 0 0;z-index:600;transition:transform .3s ease;display:flex;flex-direction:column;border-top:1px solid rgba(192,132,252,.2)}
 .comments-drawer.open{transform:translateX(-50%) translateY(0)}
 .drawer-header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid rgba(192,132,252,.15)}
@@ -252,26 +233,21 @@ video::-webkit-media-controls-download-button{display:none!important}
 .comment-input::placeholder{color:rgba(255,255,255,.35)}
 .comment-send{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* BOTTOM SHEETS */
 .bottom-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:550;display:none}
 .bottom-sheet-overlay.open{display:block}
 .bottom-sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;max-height:50vh;background:#1a0a30;border-radius:20px 20px 0 0;z-index:560;padding:20px;overflow-y:auto;border-top:1px solid rgba(192,132,252,.2);display:none}
 .bottom-sheet.open{display:block}
 .sheet-handle{width:40px;height:4px;background:rgba(192,132,252,.4);border-radius:2px;margin:0 auto 16px}
 
-/* TOAST */
 #toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 120px);left:50%;transform:translateX(-50%) translateY(20px);background:rgba(147,51,234,.96);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:500;z-index:1200;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* SEARCH */
 .search-input-row{display:flex;gap:10px;margin-bottom:16px}
 .search-main-input{flex:1;padding:12px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.3);border-radius:12px;color:#fff;font-size:14px;outline:none}
-.search-main-input::placeholder{color:rgba(255,255,255,.35)}
 .voice-btn{width:46px;height:46px;border-radius:12px;background:rgba(192,132,252,.12);color:#c084fc;border:none;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .voice-btn.listening{background:#ff2e4d;color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 
-/* AI */
 .ai-mode-tabs{display:flex;gap:10px;margin-bottom:16px}
 .ai-tab{flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);color:#a78bfa;font-size:13px;font-weight:600;cursor:pointer}
 .ai-tab.active{background:rgba(147,51,234,.3);border-color:#c084fc;color:#c084fc}
@@ -284,7 +260,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .ai-bubble-row.user .ai-bubble{background:linear-gradient(135deg,#9333ea,#6b21a8)}
 .ai-bubble-row.ai .ai-bubble{background:rgba(255,255,255,.08)}
 
-/* CREATORS */
 .creator-card{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:10px;border:1px solid rgba(192,132,252,.1)}
 .creator-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#c084fc);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;overflow:hidden}
 .creator-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -294,7 +269,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .nova-give-btn{padding:8px 14px;border-radius:20px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
 .nova-give-btn.given{background:rgba(192,132,252,.2);color:#c084fc}
 
-/* EDIT CHANNEL */
 .channel-banner{width:100%;height:110px;border-radius:14px;background:linear-gradient(135deg,#9333ea,#2a0e5a);margin-bottom:16px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:12px;cursor:pointer;border:1px dashed rgba(192,132,252,.4)}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(192,132,252,.1)}
 .toggle-label{font-size:14px;color:#fff;font-weight:500}
@@ -303,7 +277,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
 .toggle-switch.on::after{transform:translateX(20px)}
 
-/* CHANNEL PAGE */
 #channelPage .channel-banner{width:100%;height:120px;border-radius:14px;background:linear-gradient(135deg,#9333ea,#2a0e5a);margin-bottom:16px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:12px;border:1px dashed rgba(192,132,252,.4);cursor:default}
 .channel-grid-item{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#1a0a30;cursor:pointer;position:relative;border:1px solid rgba(192,132,252,.15)}
 .channel-grid-item video,.channel-grid-item img{width:100%;height:100%;object-fit:cover;display:block}
@@ -311,7 +284,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .ch-tab{background:none;border:none;border-radius:0;padding:10px 16px;font-size:14px;font-weight:600;color:#a78bfa;cursor:pointer;border-bottom:2px solid transparent}
 .ch-tab.active{color:#fff;border-bottom-color:#c084fc}
 
-/* AD OVERLAY */
 #adOverlay{display:none;position:fixed;inset:0;background:#000;z-index:2000;flex-direction:column;align-items:center;justify-content:center}
 #adOverlay.open{display:flex}
 .ad-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.15);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:5px;z-index:5}
@@ -320,6 +292,11 @@ video::-webkit-media-controls-download-button{display:none!important}
 .ad-skip{position:absolute;bottom:22px;right:18px;padding:10px 20px;border-radius:24px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;font-weight:600;cursor:pointer;z-index:5}
 .ad-skip:disabled{opacity:.55;cursor:not-allowed}
 .ad-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:none;font-size:15px;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
+
+.remix-option{display:flex;align-items:center;gap:14px;padding:14px;background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:10px;cursor:pointer;border:1px solid rgba(192,132,252,.15)}
+.remix-option i{font-size:20px;color:#c084fc;width:28px;text-align:center}
+.remix-option .rtitle{font-size:14px;font-weight:600;color:#fff}
+.remix-option .rdesc{font-size:11px;color:#a78bfa;margin-top:2px}
 </style>
 </head>
 <body>
@@ -327,9 +304,7 @@ video::-webkit-media-controls-download-button{display:none!important}
   <div id="loginScreen">
     <div class="logo">NovaPlayz</div>
     <div class="tagline">Watch. Create. Connect.</div>
-    <button class="google-btn" onclick="handleGoogleLogin()">
-      <img src="https://www.google.com/favicon.ico" alt="Google"> Continue with Google
-    </button>
+    <button class="google-btn" onclick="handleGoogleLogin()"><img src="https://www.google.com/favicon.ico" alt="Google"> Continue with Google</button>
     <div id="loginMessage"></div>
   </div>
 
@@ -375,10 +350,10 @@ video::-webkit-media-controls-download-button{display:none!important}
       </div>
       <div class="shorts-right-actions">
         <button class="shorts-action" id="shortsLikeBtn" onclick="likeCurrentShort()"><div class="icon-circle"><i class="fas fa-heart"></i></div><span id="shortsLikeCount">0</span></button>
-        <button class="shorts-action" id="shortsSaveBtn" onclick="saveCurrentShort()"><div class="icon-circle"><i class="fas fa-bookmark"></i></div><span id="shortsSaveCount">Save</span></button>
+        <button class="shorts-action" id="shortsSaveBtn" onclick="saveCurrentShort()"><div class="icon-circle"><i class="fas fa-bookmark"></i></div><span id="shortsSaveCount">0</span></button>
         <button class="shorts-action" onclick="openShortsComments()"><div class="icon-circle"><i class="fas fa-comment"></i></div><span id="shortsCommentCount">0</span></button>
         <button class="shorts-action" onclick="shareCurrentShort()"><div class="icon-circle"><i class="fas fa-share"></i></div><span>Share</span></button>
-        <button class="shorts-action" onclick="remixCurrentShort()"><div class="icon-circle"><i class="fas fa-code-branch"></i></div><span>Remix</span></button>
+        <button class="shorts-action" onclick="openRemixSheet(currentShortId, 'short')"><div class="icon-circle"><i class="fas fa-code-branch"></i></div><span>Remix</span></button>
       </div>
       <div class="shorts-bottom-info">
         <div class="shorts-creator" onclick="openChannelFromShorts()">
@@ -406,9 +381,10 @@ video::-webkit-media-controls-download-button{display:none!important}
         <div class="watch-meta" id="watchMeta"></div>
         <div class="watch-action-row">
           <button class="watch-action" id="watchLikeBtn" onclick="likeWatchVideo()"><i class="fas fa-heart"></i><span id="watchLikeCount">0</span></button>
-          <button class="watch-action" id="watchSaveBtn" onclick="saveWatchVideo()"><i class="fas fa-bookmark"></i><span id="watchSaveCount">Save</span></button>
+          <button class="watch-action" id="watchSaveBtn" onclick="saveWatchVideo()"><i class="fas fa-bookmark"></i><span id="watchSaveCount">0</span></button>
           <button class="watch-action" onclick="openWatchComments()"><i class="fas fa-comment"></i><span id="watchCommentCount">0</span></button>
           <button class="watch-action" onclick="shareWatchVideo()"><i class="fas fa-share"></i><span>Share</span></button>
+          <button class="watch-action" onclick="openRemixSheet(currentVideoId, 'video')"><i class="fas fa-code-branch"></i><span>Remix</span></button>
         </div>
         <div class="watch-section-title">Shorts from other creators</div>
         <div class="shorts-horizontal" id="watchShortsRow"></div>
@@ -468,10 +444,10 @@ video::-webkit-media-controls-download-button{display:none!important}
         <button class="see-more-link" onclick="triggerDpUpload()" style="margin-top:6px;">Change Profile Picture (DP)</button>
         <input type="file" id="dpFileInput" accept="image/*" style="display:none" onchange="handleDpSelect(event)">
       </div>
-      <div class="upload-field"><label class="upload-label">Channel Name</label><input type="text" class="upload-input" id="editChannelName" placeholder="Your channel name"></div>
-      <div class="upload-field"><label class="upload-label">Handle</label><input type="text" class="upload-input" id="editChannelHandle" placeholder="@handle"></div>
+      <div class="upload-field"><label class="upload-label">Channel Name</label><input type="text" class="upload-input" id="editChannelName"></div>
+      <div class="upload-field"><label class="upload-label">Handle</label><input type="text" class="upload-input" id="editChannelHandle"></div>
       <div class="upload-field"><label class="upload-label">Channel URL</label><div style="display:flex;gap:8px;"><input type="text" class="upload-input" id="editChannelURL" readonly><button class="copy-link-btn" onclick="copyChannelURL()">Copy</button></div></div>
-      <div class="upload-field"><label class="upload-label">Description</label><textarea class="upload-input" id="editChannelDesc" rows="3" placeholder="Tell viewers about your channel"></textarea></div>
+      <div class="upload-field"><label class="upload-label">Description</label><textarea class="upload-input" id="editChannelDesc" rows="3"></textarea></div>
       <div class="toggle-row"><span class="toggle-label">Community</span><button class="toggle-switch on" id="toggleCommunity" onclick="toggleSwitch('toggleCommunity')"></button></div>
       <div class="toggle-row"><span class="toggle-label">Private Profile</span><button class="toggle-switch" id="togglePrivacy" onclick="toggleSwitch('togglePrivacy')"></button></div>
       <button class="publish-btn" onclick="saveChannelSettings()" style="margin-top:16px;">Save Changes</button>
@@ -531,7 +507,7 @@ video::-webkit-media-controls-download-button{display:none!important}
         <div class="page-title" id="channelPageTitle">Channel</div>
         <button class="page-back" onclick="openSearchPage()"><i class="fas fa-search"></i></button>
       </div>
-      <div class="channel-banner" id="channelBanner">Channel Banner</div>
+      <div class="channel-banner">Channel Banner</div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
         <div class="creator-avatar" id="channelAvatar" style="width:72px;height:72px;font-size:26px;">U</div>
         <div style="flex:1;min-width:0;">
@@ -568,8 +544,8 @@ video::-webkit-media-controls-download-button{display:none!important}
 
   <div id="uploadModal">
     <div class="upload-sheet">
-      <div class="modal-head"><div class="modal-title">Create Post</div><button class="modal-close" onclick="closeUploadModal()"><i class="fas fa-times"></i></button></div>
-      <div class="upload-type-row">
+      <div class="modal-head"><div class="modal-title" id="uploadModalTitle">Create Post</div><button class="modal-close" onclick="closeUploadModal()"><i class="fas fa-times"></i></button></div>
+      <div class="upload-type-row" id="uploadTypeRow">
         <button class="type-btn selected" id="typeVideo" onclick="selectPostType('video')"><i class="fas fa-video"></i>Video</button>
         <button class="type-btn" id="typeImage" onclick="selectPostType('image')"><i class="fas fa-image"></i>Image</button>
         <button class="type-btn" id="typeShort" onclick="selectPostType('short')"><i class="fas fa-bolt"></i>Short</button>
@@ -626,6 +602,8 @@ video::-webkit-media-controls-download-button{display:none!important}
   <div class="bottom-sheet-overlay" id="bottomSheetOverlay" onclick="closeAllSheets()"></div>
   <div class="bottom-sheet" id="watchInfoSheet"><div class="sheet-handle"></div><div id="watchInfoContent"></div></div>
   <div class="bottom-sheet" id="shortsInfoSheet"><div class="sheet-handle"></div><div id="shortsInfoContent"></div></div>
+  <div class="bottom-sheet" id="remixSheet"><div class="sheet-handle"></div><div id="remixSheetContent"></div></div>
+  <div class="bottom-sheet" id="threeDotsSheet"><div class="sheet-handle"></div><div id="threeDotsContent"></div></div>
 
   <div id="adOverlay">
     <div class="ad-badge">AD</div>
@@ -662,9 +640,7 @@ const NOVA_ADS = {
   bannerScriptUrl: "https://bicea.org/22/8d7c0383b4b00d01703975146cb943a4",
   bannerKey: "8d7c0383b4b00d01703975146cb943a4",
   directLink: "https://arwf.org/4/60a17940bab9132a685bf105a2fb0348",
-  skipAfterSeconds: 5,
-  shortsEvery: 15,
-  midrollMinSeconds: 900
+  skipAfterSeconds: 5, shortsEvery: 15, midrollMinSeconds: 900
 };
 
 let currentUser = null;
@@ -695,7 +671,7 @@ let adActive = false;
 let commentsUnsub = null;
 let postsUnsub = null;
 let commentCountsCache = {};
-let saveCountsCache = {};
+let remixContext = null;
 
 const LS_HISTORY = "nova_history";
 const BAD_WORDS = ["fuck","shit","bitch","asshole","cunt","dick","pussy","whore","slut","bastard","sex","porn","nude","naked","xxx","rape","molest","blowjob","handjob","cum","dildo","orgasm","erotic","hentai","onlyfans","milf","boobs","tits","penis","vagina"];
@@ -708,19 +684,13 @@ function containsBadWords(text) {
   return false;
 }
 function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2400);
 }
 function formatDate(ts) {
   if (!ts) return "Just now";
   let d;
-  if (ts.toDate) d = ts.toDate();
-  else if (typeof ts === "number") d = new Date(ts);
-  else if (ts.seconds) d = new Date(ts.seconds * 1000);
-  else d = new Date(ts);
+  if (ts.toDate) d = ts.toDate(); else if (typeof ts === "number") d = new Date(ts); else if (ts.seconds) d = new Date(ts.seconds * 1000); else d = new Date(ts);
   if (isNaN(d.getTime())) return "Just now";
   const m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
@@ -737,11 +707,7 @@ function getInitials(name) {
   if (!parts.length) return "U";
   return parts.slice(0, 2).map(w => w[0]).join("").toUpperCase();
 }
-function escapeHTML(s) {
-  const d = document.createElement("div");
-  d.textContent = s == null ? "" : String(s);
-  return d.innerHTML;
-}
+function escapeHTML(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
 function isAndroidWebView() { return /wv/.test(navigator.userAgent) && /Android/.test(navigator.userAgent); }
 function hasAndroidBridge() {
   return !!((window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") ||
@@ -765,10 +731,8 @@ function thumbHTML(post) {
 
 function injectSocialBarAd() {
   if (document.getElementById("novaSocialBarScript")) return;
-  const s = document.createElement("script");
-  s.id = "novaSocialBarScript";
-  s.setAttribute("data-cfasync", "false");
-  s.src = NOVA_ADS.socialBarScript;
+  const s = document.createElement("script"); s.id = "novaSocialBarScript";
+  s.setAttribute("data-cfasync", "false"); s.src = NOVA_ADS.socialBarScript;
   document.body.appendChild(s);
 }
 function injectHomeBannerAd() {
@@ -784,8 +748,7 @@ function injectHomeBannerAd() {
 }
 
 function handleGoogleLogin() {
-  const msg = document.getElementById("loginMessage");
-  msg.textContent = "";
+  const msg = document.getElementById("loginMessage"); msg.textContent = "";
   if (window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") { window.NovaAndroid.googleSignIn(); return; }
   if (window.Android && typeof window.Android.googleSignIn === "function") { window.Android.googleSignIn(); return; }
   if (window.WebToApkAuth && typeof window.WebToApkAuth.signInWithGoogle === "function") { window.WebToApkAuth.signInWithGoogle(GOOGLE_WEB_CLIENT_ID); return; }
@@ -834,25 +797,16 @@ function saveChannelSetup() {
   localStorage.setItem("nova_setup_done_" + currentUser.uid, "1");
   openMainApp();
 }
-function skipChannelSetup() {
-  if (!currentUser) return;
-  localStorage.setItem("nova_setup_done_" + currentUser.uid, "1");
-  openMainApp();
-}
+function skipChannelSetup() { if (!currentUser) return; localStorage.setItem("nova_setup_done_" + currentUser.uid, "1"); openMainApp(); }
 function openMainApp() {
   document.getElementById("loginScreen").style.display = "none";
   document.getElementById("setupScreen").style.display = "none";
   document.getElementById("mainApp").style.display = "block";
-  updateAccountUI();
-  injectSocialBarAd();
-  injectHomeBannerAd();
-  startPostsListener();
+  updateAccountUI(); injectSocialBarAd(); injectHomeBannerAd(); startPostsListener();
   if (pendingShared) handlePendingShared();
 }
 function handleSignOut() {
-  closeShortsPlayer();
-  closeWatchPage();
-  closeAdNow();
+  closeShortsPlayer(); closeWatchPage(); closeAdNow();
   if (postsUnsub) { postsUnsub(); postsUnsub = null; }
   if (commentsUnsub) { commentsUnsub(); commentsUnsub = null; }
   auth.signOut().then(() => {
@@ -869,26 +823,19 @@ function startPostsListener() {
     .onSnapshot(snap => {
       currentPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       currentShorts = currentPosts.filter(p => p.type === "short");
-      renderHomeShorts();
-      renderHomeFeed();
-      updateCreatorsBadge();
+      renderHomeShorts(); renderHomeFeed(); updateCreatorsBadge();
       if (currentChannelId) renderChannelPage();
-      if (currentVideoId) {
-        const p = currentPosts.find(x => x.id === currentVideoId);
-        if (p) updateWatchCountsUI(p);
-      }
+      if (currentVideoId) { const p = currentPosts.find(x => x.id === currentVideoId); if (p) updateWatchCountsUI(p); }
       if (currentShortId) {
         const s = currentPosts.find(x => x.id === currentShortId);
         if (s) {
           document.getElementById("shortsLikeCount").textContent = formatViews(s.likes || 0);
           document.getElementById("shortsSaveCount").textContent = (s.saves || 0);
           document.getElementById("shortsMeta").textContent = formatViews(s.views || 0) + " views · " + formatDate(s.timestamp);
+          document.getElementById("shortsCommentCount").textContent = (commentCountsCache[s.id] || s.comments || 0);
         }
       }
-    }, err => {
-      console.error("posts listener", err);
-      loadPostsFallback();
-    });
+    }, err => { console.error("posts listener", err); loadPostsFallback(); });
 }
 async function loadPostsFallback() {
   try {
@@ -900,28 +847,22 @@ async function loadPostsFallback() {
 }
 
 function renderHomeShorts() {
-  const row = document.getElementById("homeShortsRow");
-  row.innerHTML = "";
+  const row = document.getElementById("homeShortsRow"); row.innerHTML = "";
   if (!currentShorts.length) { row.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 4px;">No shorts yet</div>'; return; }
   currentShorts.slice(0, 12).forEach(s => {
-    const card = document.createElement("div");
-    card.className = "short-card";
+    const card = document.createElement("div"); card.className = "short-card";
     card.innerHTML = thumbHTML(s) + '<div class="short-play"><i class="fas fa-eye"></i> ' + formatViews(s.views || 0) + '</div>';
-    card.onclick = () => openShortsPlayer(s.id);
-    row.appendChild(card);
+    card.onclick = () => openShortsPlayer(s.id); row.appendChild(card);
   });
 }
 
 function renderHomeFeed() {
-  const feed = document.getElementById("homeFeed");
-  feed.innerHTML = "";
+  const feed = document.getElementById("homeFeed"); feed.innerHTML = "";
   const longPosts = currentPosts.filter(p => p.type === "video" || p.type === "image");
   if (!longPosts.length) { feed.innerHTML = '<div class="empty-state"><i class="fas fa-film"></i><p>No videos yet. Be the first to upload!</p></div>'; return; }
   longPosts.forEach(post => {
-    const card = document.createElement("div");
-    card.className = "feed-card";
-    const liked = isPostLiked(post.id);
-    const saved = isPostSaved(post.id);
+    const card = document.createElement("div"); card.className = "feed-card";
+    const liked = isPostLiked(post.id); const saved = isPostSaved(post.id);
     card.innerHTML =
       '<div class="feed-card-header">' +
         '<div class="feed-avatar" onclick="openChannelPage(\'' + post.authorId + '\')">' + avatarHTML(post.authorId, post.authorName) + '</div>' +
@@ -937,7 +878,7 @@ function renderHomeFeed() {
         '<div class="feed-desc">' + escapeHTML(post.description || "") + '</div>' +
         '<div class="feed-actions">' +
           '<button class="action-btn ' + (liked ? "liked" : "") + '" onclick="event.stopPropagation();toggleLike(\'' + post.id + '\', this)"><i class="fas fa-heart"></i> <span>' + formatViews(post.likes || 0) + '</span></button>' +
-          '<button class="action-btn" onclick="event.stopPropagation();openComments(\'' + post.id + '\')"><i class="fas fa-comment"></i> <span class="feed-comment-count-' + post.id + '">' + (commentCountsCache[post.id] || 0) + '</span></button>' +
+          '<button class="action-btn" onclick="event.stopPropagation();openComments(\'' + post.id + '\')"><i class="fas fa-comment"></i> <span class="feed-comment-count-' + post.id + '">' + (commentCountsCache[post.id] || post.comments || 0) + '</span></button>' +
           '<button class="action-btn ' + (saved ? "saved" : "") + '" onclick="event.stopPropagation();toggleSave(\'' + post.id + '\', this)"><i class="fas fa-bookmark"></i> <span class="feed-save-count-' + post.id + '">' + (post.saves || 0) + '</span></button>' +
           '<button class="action-btn" onclick="event.stopPropagation();sharePost(\'' + post.id + '\', \'video\')"><i class="fas fa-share"></i></button>' +
         '</div>' +
@@ -950,7 +891,7 @@ function renderHomeFeed() {
       if (now - lastTap < 300) { e.preventDefault(); doubleTapLike(post.id, thumb); lastTap = 0; } else lastTap = now;
     });
     feed.appendChild(card);
-    if (!commentCountsCache[post.id]) loadCommentCountRealtime(post.id);
+    loadCommentCountRealtime(post.id);
   });
 }
 
@@ -961,31 +902,18 @@ function loadCommentCountRealtime(postId) {
       document.querySelectorAll(".feed-comment-count-" + postId).forEach(el => el.textContent = snap.size);
       const wc = document.getElementById("watchCommentCount");
       if (currentVideoId === postId && wc) wc.textContent = snap.size;
-      if (currentShortId === postId) {
-        const sc = document.getElementById("shortsCommentCount");
-        if (sc) sc.textContent = snap.size;
-      }
-      db.collection("posts").doc(postId).update({ comments: snap.size }).catch(() => {});
+      if (currentShortId === postId) { const sc = document.getElementById("shortsCommentCount"); if (sc) sc.textContent = snap.size; }
     }, () => {});
 }
 
 function doubleTapLike(postId, container) {
-  const heart = document.createElement("div");
-  heart.className = "heart-anim";
-  heart.innerHTML = '<i class="fas fa-heart"></i>';
-  container.appendChild(heart);
+  const heart = document.createElement("div"); heart.className = "heart-anim";
+  heart.innerHTML = '<i class="fas fa-heart"></i>'; container.appendChild(heart);
   setTimeout(() => heart.remove(), 700);
   if (!isPostLiked(postId)) toggleLike(postId, null, true);
 }
-
-function isPostLiked(postId) {
-  if (!currentUser) return false;
-  return localStorage.getItem("nova_liked_" + currentUser.uid + "_" + postId) === "1";
-}
-function isPostSaved(postId) {
-  if (!currentUser) return false;
-  return localStorage.getItem("nova_saved_" + currentUser.uid + "_" + postId) === "1";
-}
+function isPostLiked(postId) { if (!currentUser) return false; return localStorage.getItem("nova_liked_" + currentUser.uid + "_" + postId) === "1"; }
+function isPostSaved(postId) { if (!currentUser) return false; return localStorage.getItem("nova_saved_" + currentUser.uid + "_" + postId) === "1"; }
 function toggleLike(postId, btn, forceLike) {
   if (!currentUser) { showToast("Sign in to like"); return; }
   const key = "nova_liked_" + currentUser.uid + "_" + postId;
@@ -1028,7 +956,7 @@ function toggleSave(postId, btn) {
   if (btn) btn.classList.toggle("saved", newSaved);
 }
 
-/* ===== REAL-TIME COMMENTS ===== */
+/* ===== REAL-TIME PUBLIC COMMENTS ===== */
 function openComments(postId) {
   currentCommentsPostId = postId;
   document.getElementById("commentsDrawer").classList.add("open");
@@ -1036,9 +964,12 @@ function openComments(postId) {
   const list = document.getElementById("commentsList");
   list.innerHTML = '<div class="spinner" style="margin:20px auto;"></div>';
   commentsUnsub = db.collection("comments").where("postId", "==", postId)
-    .orderBy("timestamp", "asc")
     .onSnapshot(snap => {
-      const comments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const comments = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => {
+        const ta = a.timestamp && a.timestamp.toDate ? a.timestamp.toDate().getTime() : 0;
+        const tb = b.timestamp && b.timestamp.toDate ? b.timestamp.toDate().getTime() : 0;
+        return ta - tb;
+      });
       commentCountsCache[postId] = comments.length;
       renderComments(comments);
       db.collection("posts").doc(postId).update({ comments: comments.length }).catch(() => {});
@@ -1052,23 +983,18 @@ function closeCommentsDrawer() {
   if (commentsUnsub) { commentsUnsub(); commentsUnsub = null; }
 }
 function renderComments(comments) {
-  const list = document.getElementById("commentsList");
-  list.innerHTML = "";
-  if (!comments.length) {
-    list.innerHTML = '<div class="empty-state"><i class="fas fa-comment"></i><p>No comments yet. Be the first!</p></div>';
-    return;
-  }
+  const list = document.getElementById("commentsList"); list.innerHTML = "";
+  if (!comments.length) { list.innerHTML = '<div class="empty-state"><i class="fas fa-comment"></i><p>No comments yet. Be the first!</p></div>'; return; }
   comments.forEach(c => {
     const liked = currentUser && localStorage.getItem("nova_clike_" + currentUser.uid + "_" + c.id) === "1";
-    const item = document.createElement("div");
-    item.className = "comment-item";
+    const item = document.createElement("div"); item.className = "comment-item";
     item.innerHTML =
       '<div class="comment-avatar">' + avatarHTML(c.authorId, c.author) + '</div>' +
       '<div class="comment-body">' +
         '<div class="comment-author">' + escapeHTML(c.author || "User") + '</div>' +
         '<div class="comment-text">' + escapeHTML(c.text) + '</div>' +
         '<div class="comment-actions">' +
-          '<button class="comment-like-btn ' + (liked ? "liked" : "") + '" onclick="likeComment(\'' + c.id + '\', \'' + currentCommentsPostId + '\')"><i class="fas fa-heart"></i> <span class="clike-count-' + c.id + '">' + (c.likes || 0) + '</span></button>' +
+          '<button class="comment-like-btn ' + (liked ? "liked" : "") + '" onclick="likeComment(\'' + c.id + '\')"><i class="fas fa-heart"></i> <span class="clike-count-' + c.id + '">' + (c.likes || 0) + '</span></button>' +
           '<span class="comment-time">' + formatDate(c.timestamp) + '</span>' +
         '</div>' +
       '</div>';
@@ -1077,32 +1003,24 @@ function renderComments(comments) {
 }
 function postComment() {
   if (!currentUser) { showToast("Sign in to comment"); return; }
-  const input = document.getElementById("commentInput");
-  const text = input.value.trim();
+  const input = document.getElementById("commentInput"); const text = input.value.trim();
   if (!text) return;
   if (containsBadWords(text)) { showToast("Inappropriate language not allowed"); return; }
   input.value = "";
   db.collection("comments").add({
     postId: currentCommentsPostId,
     author: localStorage.getItem("nova_channel_name_" + currentUser.uid) || currentUser.displayName || "User",
-    authorId: currentUser.uid,
-    text: text,
-    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-    likes: 0
+    authorId: currentUser.uid, text: text,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp(), likes: 0
   }).then(() => showToast("Comment posted")).catch(err => showToast("Failed: " + err.message));
 }
-function likeComment(commentId, postId) {
+function likeComment(commentId) {
   if (!currentUser) { showToast("Sign in to like"); return; }
   const key = "nova_clike_" + currentUser.uid + "_" + commentId;
   const wasLiked = localStorage.getItem(key) === "1";
   const ref = db.collection("comments").doc(commentId);
-  if (wasLiked) {
-    localStorage.removeItem(key);
-    ref.update({ likes: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
-  } else {
-    localStorage.setItem(key, "1");
-    ref.update({ likes: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
-  }
+  if (wasLiked) { localStorage.removeItem(key); ref.update({ likes: firebase.firestore.FieldValue.increment(-1) }).catch(() => {}); }
+  else { localStorage.setItem(key, "1"); ref.update({ likes: firebase.firestore.FieldValue.increment(1) }).catch(() => {}); }
 }
 
 /* ===== SHORTS PLAYER ===== */
@@ -1117,8 +1035,7 @@ function openShortsPlayer(shortId) {
 function loadShortAt(idx) {
   if (idx < 0 || idx >= currentShorts.length) return;
   currentShortIndex = idx;
-  const s = currentShorts[idx];
-  currentShortId = s.id;
+  const s = currentShorts[idx]; currentShortId = s.id;
   const video = document.getElementById("shortsVideo");
   if (s.mediaURL) { video.src = s.mediaURL; video.loop = true; video.play().catch(() => {}); }
   document.getElementById("shortsCreatorAvatar").innerHTML = avatarHTML(s.authorId, s.authorName);
@@ -1134,9 +1051,9 @@ function loadShortAt(idx) {
 
   if (!shortViewsTracked[s.id]) {
     shortViewsTracked[s.id] = true;
-    db.collection("posts").doc(s.id).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
     s.views = (s.views || 0) + 1;
     document.getElementById("shortsMeta").textContent = formatViews(s.views) + " views · " + formatDate(s.timestamp);
+    db.collection("posts").doc(s.id).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
   }
   loadCommentCountRealtime(s.id);
   addToHistory(s.id, "short");
@@ -1146,10 +1063,8 @@ function closeShortsPlayer() {
   if (player.style.display !== "block") return;
   player.style.display = "none";
   document.getElementById("bottomNav").style.display = "flex";
-  const video = document.getElementById("shortsVideo");
-  video.pause(); video.src = "";
-  currentShortId = null;
-  closeAdNow();
+  const video = document.getElementById("shortsVideo"); video.pause(); video.src = "";
+  currentShortId = null; closeAdNow();
 }
 function openChannelFromShorts() {
   if (!currentShortId) return;
@@ -1190,6 +1105,7 @@ function updateShortsNovasBtn() {
   layer.addEventListener("touchend", e => {
     const dy = e.changedTouches[0].clientY - startY;
     if (Math.abs(dy) < 70) return;
+    // Swipe UP (dy < 0) => NEXT short; Swipe DOWN (dy > 0) => PREVIOUS short
     if (dy < 0) { if (currentShortIndex < currentShorts.length - 1) loadShortAt(currentShortIndex + 1); else showToast("Last short"); }
     else { if (currentShortIndex > 0) loadShortAt(currentShortIndex - 1); else showToast("First short"); }
   }, { passive: true });
@@ -1197,8 +1113,6 @@ function updateShortsNovasBtn() {
 
 function likeCurrentShort() {
   if (!currentShortId) return;
-  const s = currentShorts.find(p => p.id === currentShortId);
-  if (!s) return;
   toggleLike(currentShortId, null);
   const updated = currentPosts.find(p => p.id === currentShortId);
   document.getElementById("shortsLikeCount").textContent = formatViews((updated && updated.likes) || 0);
@@ -1209,9 +1123,8 @@ function likeCurrentShortForce() {
   if (!isPostLiked(currentShortId)) toggleLike(currentShortId, null, true);
   document.getElementById("shortsLikeBtn").classList.add("liked");
   const container = document.querySelector(".shorts-video-container");
-  const heart = document.createElement("div");
-  heart.className = "heart-anim"; heart.innerHTML = '<i class="fas fa-heart"></i>';
-  container.appendChild(heart);
+  const heart = document.createElement("div"); heart.className = "heart-anim";
+  heart.innerHTML = '<i class="fas fa-heart"></i>'; container.appendChild(heart);
   setTimeout(() => heart.remove(), 700);
 }
 function saveCurrentShort() {
@@ -1223,15 +1136,13 @@ function saveCurrentShort() {
 }
 function openShortsComments() { if (currentShortId) openComments(currentShortId); }
 function shareCurrentShort() { if (currentShortId) sharePost(currentShortId, "shorts"); }
-function remixCurrentShort() { showToast("Remix feature coming soon"); }
 function openShortsInfoSheet() {
   if (!currentShortId) return;
-  const s = currentShorts.find(p => p.id === currentShortId);
-  if (!s) return;
+  const s = currentShorts.find(p => p.id === currentShortId); if (!s) return;
   document.getElementById("shortsInfoContent").innerHTML =
     '<div style="font-size:16px;font-weight:700;color:#c084fc;margin-bottom:8px;">' + escapeHTML(s.title || "Untitled") + '</div>' +
     '<div style="font-size:13px;color:#a78bfa;margin-bottom:4px;">' + formatDate(s.timestamp) + '</div>' +
-    '<div style="font-size:13px;color:#a78bfa;margin-bottom:12px;">' + formatViews(s.likes || 0) + ' likes · ' + formatViews(s.views || 0) + ' views</div>' +
+    '<div style="font-size:13px;color:#a78bfa;margin-bottom:12px;">' + formatViews(s.likes || 0) + ' likes · ' + formatViews(s.views || 0) + ' views · ' + (s.saves || 0) + ' saves</div>' +
     '<div style="font-size:14px;color:#fff;line-height:1.5;white-space:pre-wrap;">' + escapeHTML(s.description || "No description") + '</div>';
   document.getElementById("bottomSheetOverlay").classList.add("open");
   document.getElementById("shortsInfoSheet").classList.add("open");
@@ -1260,18 +1171,18 @@ function openWatchPage(postId) {
   const onTimeUpdate = () => {
     if (!videoHalfWatched[postId] && video.duration && video.duration > 0 && video.currentTime >= video.duration * 0.5) {
       videoHalfWatched[postId] = true;
-      db.collection("posts").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
       post.views = (post.views || 0) + 1;
       updateWatchCountsUI(post);
+      db.collection("posts").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
     }
   };
   video.addEventListener("timeupdate", onTimeUpdate);
   video.addEventListener("ended", () => {
     if (!videoHalfWatched[postId]) {
       videoHalfWatched[postId] = true;
-      db.collection("posts").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
       post.views = (post.views || 0) + 1;
       updateWatchCountsUI(post);
+      db.collection("posts").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
     }
   });
 
@@ -1279,8 +1190,7 @@ function openWatchPage(postId) {
     showAd().then(() => {
       video.src = post.mediaURL;
       if (post.type !== "image") video.play().catch(() => {});
-      setupMidroll(post, video);
-      setupPostroll(video);
+      setupMidroll(post, video); setupPostroll(video);
     });
   } else if (post.mediaURL) video.src = post.mediaURL;
 }
@@ -1292,60 +1202,47 @@ function updateWatchCountsUI(post) {
   document.getElementById("watchCommentCount").textContent = (commentCountsCache[post.id] || post.comments || 0);
 }
 function setupMidroll(post, video) {
-  const min = NOVA_ADS.midrollMinSeconds || 900;
-  video._midrollDone = false;
+  const min = NOVA_ADS.midrollMinSeconds || 900; video._midrollDone = false;
   const handler = async () => {
     if (video.duration && video.duration >= min && !video._midrollDone && video.currentTime >= video.duration * 0.5) {
-      video._midrollDone = true;
-      const wasPaused = video.paused; video.pause();
-      await showAd();
-      if (!wasPaused) video.play().catch(() => {});
+      video._midrollDone = true; const wasPaused = video.paused; video.pause();
+      await showAd(); if (!wasPaused) video.play().catch(() => {});
     }
   };
   video.addEventListener("timeupdate", handler);
 }
 function setupPostroll(video) {
-  video.addEventListener("ended", () => {
-    if (!video._postrollDone) { video._postrollDone = true; showAd(); }
-  });
+  video.addEventListener("ended", () => { if (!video._postrollDone) { video._postrollDone = true; showAd(); } });
 }
 function closeWatchPage() {
   const page = document.getElementById("watchPage");
   if (page.style.display !== "block") return;
   page.style.display = "none";
   document.getElementById("bottomNav").style.display = "flex";
-  const video = document.getElementById("watchVideo");
-  video.pause(); video.src = "";
+  const video = document.getElementById("watchVideo"); video.pause(); video.src = "";
   video._midrollDone = false; video._postrollDone = false;
-  currentVideoId = null;
-  closeAdNow();
+  currentVideoId = null; closeAdNow();
 }
 function loadWatchRelated(currentPost) {
-  const shortsRow = document.getElementById("watchShortsRow");
-  shortsRow.innerHTML = "";
+  const shortsRow = document.getElementById("watchShortsRow"); shortsRow.innerHTML = "";
   const otherShorts = currentPosts.filter(p => p.type === "short" && p.id !== currentPost.id).slice(0, 10);
   if (!otherShorts.length) shortsRow.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 4px;">No shorts yet</div>';
   else otherShorts.forEach(s => {
     const card = document.createElement("div"); card.className = "short-card";
     card.innerHTML = thumbHTML(s) + '<div class="short-play"><i class="fas fa-eye"></i> ' + formatViews(s.views || 0) + '</div>';
-    card.onclick = () => { closeWatchPage(); openShortsPlayer(s.id); };
-    shortsRow.appendChild(card);
+    card.onclick = () => { closeWatchPage(); openShortsPlayer(s.id); }; shortsRow.appendChild(card);
   });
-  const moreDiv = document.getElementById("watchMoreVideos");
-  moreDiv.innerHTML = "";
+  const moreDiv = document.getElementById("watchMoreVideos"); moreDiv.innerHTML = "";
   const others = currentPosts.filter(p => (p.type === "video" || p.type === "image") && p.id !== currentPost.id).slice(0, 10);
   if (!others.length) moreDiv.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 0;">No more videos yet</div>';
   else others.forEach(v => {
     const card = document.createElement("div"); card.className = "more-video-card";
     card.innerHTML = '<div class="more-video-thumb">' + thumbHTML(v) + '</div><div class="more-video-info"><div class="more-video-title">' + escapeHTML(v.title || "Untitled") + '</div><div class="more-video-author">' + escapeHTML(v.authorName || "Unknown") + ' · ' + formatViews(v.views || 0) + ' views</div></div>';
-    card.onclick = () => { closeWatchPage(); openWatchPage(v.id); };
-    moreDiv.appendChild(card);
+    card.onclick = () => { closeWatchPage(); openWatchPage(v.id); }; moreDiv.appendChild(card);
   });
 }
 function likeWatchVideo() {
   if (!currentVideoId) return;
-  const post = currentPosts.find(p => p.id === currentVideoId);
-  if (!post) return;
   toggleLike(currentVideoId, null);
   const updated = currentPosts.find(p => p.id === currentVideoId);
   document.getElementById("watchLikeCount").textContent = formatViews((updated && updated.likes) || 0);
@@ -1362,15 +1259,97 @@ function openWatchComments() { if (currentVideoId) openComments(currentVideoId);
 function shareWatchVideo() { if (currentVideoId) sharePost(currentVideoId, "video"); }
 function openWatchInfoSheet() {
   if (!currentVideoId) return;
-  const post = currentPosts.find(p => p.id === currentVideoId);
-  if (!post) return;
+  const post = currentPosts.find(p => p.id === currentVideoId); if (!post) return;
   document.getElementById("watchInfoContent").innerHTML =
     '<div style="font-size:16px;font-weight:700;color:#c084fc;margin-bottom:8px;">' + escapeHTML(post.title || "Untitled") + '</div>' +
     '<div style="font-size:13px;color:#a78bfa;margin-bottom:4px;">' + formatDate(post.timestamp) + '</div>' +
-    '<div style="font-size:13px;color:#a78bfa;margin-bottom:12px;">' + formatViews(post.likes || 0) + ' likes · ' + formatViews(post.views || 0) + ' views</div>' +
+    '<div style="font-size:13px;color:#a78bfa;margin-bottom:12px;">' + formatViews(post.likes || 0) + ' likes · ' + formatViews(post.views || 0) + ' views · ' + (post.saves || 0) + ' saves</div>' +
     '<div style="font-size:14px;color:#fff;line-height:1.5;white-space:pre-wrap;">' + escapeHTML(post.description || "No description") + '</div>';
   document.getElementById("bottomSheetOverlay").classList.add("open");
   document.getElementById("watchInfoSheet").classList.add("open");
+}
+
+/* ===== REMIX ===== */
+function openRemixSheet(postId, type) {
+  if (!postId) { showToast("Nothing to remix"); return; }
+  if (!currentUser) { showToast("Sign in to remix"); return; }
+  const post = currentPosts.find(p => p.id === postId);
+  if (!post) return;
+  remixContext = { postId, type, post };
+  const content = document.getElementById("remixSheetContent");
+  content.innerHTML =
+    '<div class="modal-head"><div class="modal-title">Remix</div><button class="modal-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button></div>' +
+    '<div class="remix-option" onclick="startRemixOption(\'sound\')"><i class="fas fa-music"></i><div><div class="rtitle">Remix Sound</div><div class="rdesc">Use this video\'s audio for your new video</div></div></div>' +
+    '<div class="remix-option" onclick="startRemixOption(\'overlay\')"><i class="fas fa-layer-group"></i><div><div class="rtitle">Overlay</div><div class="rdesc">Silent video only (mute the original sound)</div></div></div>' +
+    '<div class="remix-option" onclick="startRemixOption(\'cut\')"><i class="fas fa-scissors"></i><div><div class="rtitle">Cut Video</div><div class="rdesc">Use only the first half of this video</div></div></div>';
+  document.getElementById("bottomSheetOverlay").classList.add("open");
+  document.getElementById("remixSheet").classList.add("open");
+}
+function startRemixOption(option) {
+  closeAllSheets();
+  if (!remixContext) return;
+  const { postId, type, post } = remixContext;
+  localStorage.setItem("nova_remix_option", option);
+  localStorage.setItem("nova_remix_source_id", postId);
+  localStorage.setItem("nova_remix_source_type", type);
+  localStorage.setItem("nova_remix_source_url", post.mediaURL || "");
+  localStorage.setItem("nova_remix_source_title", post.title || "");
+  localStorage.setItem("nova_remix_source_duration", String(post.duration || 0));
+  /* Open upload modal in Remix mode */
+  openUploadModal();
+  document.getElementById("uploadModalTitle").textContent = "Remix (" + option.toUpperCase() + ")";
+  document.getElementById("uploadTypeRow").style.display = "none";
+  selectedPostType = type === "short" ? "short" : "video";
+  document.getElementById("uploadTitle").value = "Remix: " + (post.title || "Untitled");
+  /* Show note */
+  const container = document.getElementById("uploadPreviewContainer");
+  const note = document.createElement("div");
+  note.style.cssText = "margin-top:10px;padding:10px;background:rgba(147,51,234,.2);border-radius:10px;font-size:12px;color:#c084fc;";
+  const textMap = {
+    sound: "🎵 Remix Sound: Your new video will use the original audio.",
+    overlay: "🎬 Overlay: Your new video will be muted (no sound).",
+    cut: "✂️ Cut Video: Only the first half of the original video can be used."
+  };
+  note.textContent = textMap[option];
+  container.appendChild(note);
+  if (post.mediaURL) {
+    const prev = document.createElement("div");
+    prev.className = "preview-container aspect-16-9";
+    prev.style.marginTop = "10px";
+    prev.innerHTML = '<video src="' + post.mediaURL + '" muted playsinline controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video>';
+    container.appendChild(prev);
+  }
+}
+
+/* ===== THREE DOTS MENU ===== */
+function openThreeDotsSheet(postId) {
+  const post = currentPosts.find(p => p.id === postId);
+  if (!post) return;
+  const remixOn = localStorage.getItem("nova_remix_on_" + postId) !== "0";
+  const content = document.getElementById("threeDotsContent");
+  content.innerHTML =
+    '<div class="modal-head"><div class="modal-title">Video Options</div><button class="modal-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button></div>' +
+    '<div class="remix-option" onclick="toggleRemixForPost(\'' + postId + '\')">' +
+      '<i class="fas fa-code-branch"></i><div><div class="rtitle">Remix: ' + (remixOn ? "ON" : "OFF") + '</div><div class="rdesc">Allow others to remix this video</div></div></div>' +
+    (currentUser && post.authorId === currentUser.uid ?
+      '<div class="remix-option" onclick="deletePost(\'' + postId + '\')"><i class="fas fa-trash" style="color:#ff2e4d;"></i><div><div class="rtitle" style="color:#ff2e4d;">Delete Video</div><div class="rdesc">Remove permanently</div></div></div>' : '');
+  document.getElementById("bottomSheetOverlay").classList.add("open");
+  document.getElementById("threeDotsSheet").classList.add("open");
+}
+function toggleRemixForPost(postId) {
+  const cur = localStorage.getItem("nova_remix_on_" + postId) !== "0";
+  localStorage.setItem("nova_remix_on_" + postId, cur ? "0" : "1");
+  showToast("Remix " + (cur ? "disabled" : "enabled"));
+  closeAllSheets();
+}
+function deletePost(postId) {
+  if (!currentUser) return;
+  if (!confirm("Delete this video?")) return;
+  db.collection("posts").doc(postId).delete().then(() => {
+    showToast("Video deleted");
+    closeAllSheets();
+    if (currentVideoId === postId) closeWatchPage();
+  }).catch(err => showToast("Delete failed: " + err.message));
 }
 
 /* ===== NOVAS ===== */
@@ -1410,8 +1389,7 @@ function openChannelPage(authorId) {
 function closeChannelPage() { currentChannelId = null; closeSubPage("channelPage"); switchTab("home"); }
 function renderChannelPage() {
   const posts = currentPosts.filter(p => p.authorId === currentChannelId);
-  const first = posts[0];
-  const name = first ? (first.authorName || "Creator") : "Creator";
+  const first = posts[0]; const name = first ? (first.authorName || "Creator") : "Creator";
   const handle = "@" + name.toLowerCase().replace(/\s+/g, "").replace(/[^a-z0-9_]/g, "");
   const novasCount = getChannelNovasCount(currentChannelId);
   document.getElementById("channelPageTitle").textContent = name;
@@ -1568,7 +1546,13 @@ function renderYourVideosPage() {
   if (!mine.length) { list.innerHTML = '<div class="empty-state"><i class="fas fa-video"></i><p>You haven\'t uploaded any videos yet</p></div>'; return; }
   mine.forEach(post => {
     const el = document.createElement("div"); el.className = "more-video-card";
-    el.innerHTML = '<div class="more-video-thumb">' + thumbHTML(post) + '</div><div class="more-video-info"><div class="more-video-title">' + escapeHTML(post.title || "Untitled") + '</div><div class="more-video-author">' + formatViews(post.views || 0) + ' views · ' + (post.saves || 0) + ' saves · ' + formatDate(post.timestamp) + '</div></div>';
+    el.innerHTML =
+      '<div class="more-video-thumb">' + thumbHTML(post) + '</div>' +
+      '<div class="more-video-info">' +
+        '<div class="more-video-title">' + escapeHTML(post.title || "Untitled") + '</div>' +
+        '<div class="more-video-author">' + formatViews(post.views || 0) + ' views · ' + (post.saves || 0) + ' saves</div>' +
+      '</div>' +
+      '<button class="three-dots-btn" onclick="event.stopPropagation();openThreeDotsSheet(\'' + post.id + '\')"><i class="fas fa-ellipsis-v"></i></button>';
     el.onclick = () => { closeSubPage("yourVideosPage"); if (post.type === "short") openShortsPlayer(post.id); else openWatchPage(post.id); };
     list.appendChild(el);
   });
@@ -1709,6 +1693,7 @@ function generateAIReply(text) {
   if (t.includes("nova")) return "Novas are like super-likes! You can give a Nova to a creator on their video watch page or shorts. You can give one per creator. ⭐";
   if (t.includes("share")) return "Tap the share icon on any video or short. You can copy the link or share to WhatsApp, Gmail, Facebook, Telegram, and more!";
   if (t.includes("history")) return "Your watch history is in Account → History. It saves the last 50 videos you watched on this device.";
+  if (t.includes("remix")) return "Tap Remix on any video or short to Remix Sound, Overlay, or Cut the video in half! 🎬";
   if (t.includes("bye") || t.includes("goodbye")) return "Goodbye! Come back anytime. 👋";
   if (t.includes("help")) return "I can help with: finding videos, explaining features, and general chat. Try asking 'find funny videos' or 'how do I upload?'";
   return "Interesting! I'm a simple AI assistant right now, but I'm learning. Try asking me about videos, uploads, or how to use NovaPlayz features!";
@@ -1756,8 +1741,27 @@ function renderVideoPage() {
 }
 
 /* ===== UPLOAD ===== */
-function openUploadModal() { document.getElementById("uploadModal").classList.add("open"); resetUploadForm(); }
-function closeUploadModal() { document.getElementById("uploadModal").classList.remove("open"); }
+let isRemixUpload = false;
+function openUploadModal() {
+  isRemixUpload = !!localStorage.getItem("nova_remix_option");
+  document.getElementById("uploadModalTitle").textContent = isRemixUpload ? "Remix" : "Create Post";
+  document.getElementById("uploadTypeRow").style.display = isRemixUpload ? "none" : "flex";
+  document.getElementById("uploadModal").classList.add("open");
+  if (!isRemixUpload) resetUploadForm();
+  else { document.getElementById("publishBtn").disabled = true; }
+}
+function closeUploadModal() {
+  document.getElementById("uploadModal").classList.remove("open");
+  if (isRemixUpload) {
+    localStorage.removeItem("nova_remix_option");
+    localStorage.removeItem("nova_remix_source_id");
+    localStorage.removeItem("nova_remix_source_type");
+    localStorage.removeItem("nova_remix_source_url");
+    localStorage.removeItem("nova_remix_source_title");
+    localStorage.removeItem("nova_remix_source_duration");
+    isRemixUpload = false;
+  }
+}
 function resetUploadForm() {
   selectedPostType = "video"; selectedMediaFile = null; selectedMediaPreviewURL = null; mediaPickerSelected = [];
   document.getElementById("uploadTitle").value = ""; document.getElementById("uploadDesc").value = "";
@@ -1837,7 +1841,6 @@ function cropImageTo16x9(file) {
   });
 }
 
-/* Strict duplicate/copyright check */
 function isDuplicatePost(title, desc, file) {
   const t = (title || "").trim().toLowerCase();
   const d = (desc || "").trim().toLowerCase();
@@ -1860,8 +1863,11 @@ async function publishPost() {
   const title = document.getElementById("uploadTitle").value.trim();
   const desc = document.getElementById("uploadDesc").value.trim();
   if (!title) { showToast("Enter a title"); return; }
-  if (containsBadWords(title) || containsBadWords(desc)) { showToast("Upload blocked: inappropriate or adult content"); return; }
-  if (isDuplicatePost(title, desc, selectedMediaFile)) { showToast("Copyright: This video already exists on NovaPlayz"); return; }
+  const remixOpt = localStorage.getItem("nova_remix_option");
+  if (!remixOpt) {
+    if (containsBadWords(title) || containsBadWords(desc)) { showToast("Upload blocked: inappropriate or adult content"); return; }
+    if (isDuplicatePost(title, desc, selectedMediaFile)) { showToast("Copyright: This video already exists on NovaPlayz"); return; }
+  }
 
   const publishBtn = document.getElementById("publishBtn");
   publishBtn.disabled = true; publishBtn.textContent = "Uploading...";
@@ -1877,18 +1883,36 @@ async function publishPost() {
     if (selectedMediaFile.type.startsWith("video/")) thumbnailURL = await generateVideoThumbnail16x9(selectedMediaFile);
     else thumbnailURL = mediaURL;
 
+    let finalType = selectedPostType;
+    let finalTitle = title;
+    if (remixOpt) {
+      finalType = localStorage.getItem("nova_remix_source_type") === "short" ? "short" : "video";
+      finalTitle = "Remix: " + title;
+    }
+
     const postData = {
-      title, description: desc, type: selectedPostType,
+      title: finalTitle, description: desc, type: finalType,
       mediaURL, thumbnailURL,
       mediaName: selectedMediaFile.name || "", mediaSize: selectedMediaFile.size || 0,
       authorName: localStorage.getItem("nova_channel_name_" + currentUser.uid) || currentUser.displayName || "User",
       authorId: currentUser.uid, timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-      likes: 0, comments: 0, shares: 0, views: 0, saves: 0
+      likes: 0, comments: 0, shares: 0, views: 0, saves: 0,
+      remixOption: remixOpt || "",
+      remixSourceId: localStorage.getItem("nova_remix_source_id") || ""
     };
     await db.collection("posts").add(postData);
     progressFill.style.width = "100%";
     showToast("Published successfully! 🎉");
     closeUploadModal();
+    closeAllSheets();
+    if (remixOpt) {
+      localStorage.removeItem("nova_remix_option");
+      localStorage.removeItem("nova_remix_source_id");
+      localStorage.removeItem("nova_remix_source_type");
+      localStorage.removeItem("nova_remix_source_url");
+      localStorage.removeItem("nova_remix_source_title");
+      localStorage.removeItem("nova_remix_source_duration");
+    }
   } catch (err) {
     showToast("Upload failed: " + (err.message || "unknown error"));
   } finally {
@@ -1964,7 +1988,13 @@ function handlePendingShared() {
   const post = currentPosts.find(p => p.id === postId); if (!post) { showToast("Shared video not found"); return; }
   switchTab("home"); if (type === "shorts" || post.type === "short") openShortsPlayer(post.id); else openWatchPage(post.id);
 }
-function closeAllSheets() { document.getElementById("bottomSheetOverlay").classList.remove("open"); document.getElementById("watchInfoSheet").classList.remove("open"); document.getElementById("shortsInfoSheet").classList.remove("open"); }
+function closeAllSheets() {
+  document.getElementById("bottomSheetOverlay").classList.remove("open");
+  document.getElementById("watchInfoSheet").classList.remove("open");
+  document.getElementById("shortsInfoSheet").classList.remove("open");
+  document.getElementById("remixSheet").classList.remove("open");
+  document.getElementById("threeDotsSheet").classList.remove("open");
+}
 
 /* ===== ADS ===== */
 function showAd() {
