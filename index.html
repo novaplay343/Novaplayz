@@ -297,6 +297,19 @@ video::-webkit-media-controls-download-button{display:none!important}
 .remix-option i{font-size:20px;color:#c084fc;width:28px;text-align:center}
 .remix-option .rtitle{font-size:14px;font-weight:600;color:#fff}
 .remix-option .rdesc{font-size:11px;color:#a78bfa;margin-top:2px}
+/* Fixed: make shorts tap layer cover whole video area, exclude right buttons */
+.shorts-tap-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 78px;
+  bottom: 0;
+  z-index: 1;
+  touch-action: pan-y;
+}
+.shorts-video-container {
+  touch-action: pan-y;
+}
 </style>
 </head>
 <body>
@@ -1090,25 +1103,64 @@ function updateShortsNovasBtn() {
 
 (function initShortsTapAndSwipe() {
   const layer = document.getElementById("shortsTapLayer");
+  const container = document.querySelector(".shorts-video-container");
+
   let startY = 0;
+  let startX = 0;
+  let moved = false;
+
+  /* Tap layer: single tap play/pause, double tap like */
   layer.addEventListener("click", e => {
     const video = document.getElementById("shortsVideo");
     const now = Date.now();
-    if (now - lastTapTime < 300) { clearTimeout(doubleTapTimer); lastTapTime = 0; likeCurrentShortForce(); }
-    else {
+    if (now - lastTapTime < 300) {
+      clearTimeout(doubleTapTimer);
+      lastTapTime = 0;
+      likeCurrentShortForce();
+    } else {
       lastTapTime = now;
       clearTimeout(doubleTapTimer);
-      doubleTapTimer = setTimeout(() => { if (video.paused) video.play().catch(() => {}); else video.pause(); }, 300);
+      doubleTapTimer = setTimeout(() => {
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+      }, 300);
     }
   });
-  layer.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
-  layer.addEventListener("touchend", e => {
-    const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dy) < 70) return;
-    // Swipe UP (dy < 0) => NEXT short; Swipe DOWN (dy > 0) => PREVIOUS short
-    if (dy < 0) { if (currentShortIndex < currentShorts.length - 1) loadShortAt(currentShortIndex + 1); else showToast("Last short"); }
-    else { if (currentShortIndex > 0) loadShortAt(currentShortIndex - 1); else showToast("First short"); }
-  }, { passive: true });
+
+  /* Swipe on the WHOLE container so any finger position works.
+     Swipe UP (finger moves up) => NEXT short.
+     Swipe DOWN (finger moves down) => PREVIOUS short. */
+  function onStart(e) {
+    const t = e.touches ? e.touches[0] : e;
+    startY = t.clientY;
+    startX = t.clientX;
+    moved = false;
+  }
+  function onMove(e) {
+    const t = e.touches ? e.touches[0] : e;
+    if (Math.abs(t.clientY - startY) > 10) moved = true;
+  }
+  function onEnd(e) {
+    if (!moved) return;
+    const t = e.changedTouches ? e.changedTouches[0] : e;
+    const dy = t.clientY - startY;
+    const dx = t.clientX - startX;
+    if (Math.abs(dy) < 70 || Math.abs(dx) > Math.abs(dy)) return;
+    if (dy < 0) {
+      // Swipe UP -> next short
+      if (currentShortIndex < currentShorts.length - 1) loadShortAt(currentShortIndex + 1);
+      else showToast("Last short");
+    } else {
+      // Swipe DOWN -> previous short
+      if (currentShortIndex > 0) loadShortAt(currentShortIndex - 1);
+      else showToast("First short");
+    }
+  }
+
+  container.addEventListener("touchstart", onStart, { passive: true });
+  container.addEventListener("touchmove", onMove, { passive: true });
+  container.addEventListener("touchend", onEnd, { passive: true });
+  container.addEventListener("touchcancel", onEnd, { passive: true });
 })();
 
 function likeCurrentShort() {
