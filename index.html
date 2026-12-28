@@ -849,47 +849,47 @@ function injectHomeBannerAd() {
   slot.innerHTML = ""; slot.appendChild(iframe);
 }
 
-/* ===== LOGIN ===== */
 function handleGoogleLogin() {
-  const msg = document.getElementById("loginMessage"); msg.textContent = "";
-  if (window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") { window.NovaAndroid.googleSignIn(); return; }
-  if (window.Android && typeof window.Android.googleSignIn === "function") { window.Android.googleSignIn(); return; }
-  if (window.WebToApkAuth && typeof window.WebToApkAuth.signInWithGoogle === "function") { window.WebToApkAuth.signInWithGoogle(GOOGLE_WEB_CLIENT_ID); return; }
-  if (isAndroidWebView() && !hasAndroidBridge()) { msg.textContent = "Google Sign-In is not available in this WebView. Please use the app's native sign-in."; return; }
+  const msg = document.getElementById("loginMessage");
+  msg.textContent = "";
+
+  // 1. Native Android bridge (agar APK me native Google Sign-In laga ho)
+  if (window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") {
+    window.NovaAndroid.googleSignIn();
+    return;
+  }
+  if (window.Android && typeof window.Android.googleSignIn === "function") {
+    window.Android.googleSignIn();
+    return;
+  }
+  if (window.WebToApkAuth && typeof window.WebToApkAuth.signInWithGoogle === "function") {
+    window.WebToApkAuth.signInWithGoogle(GOOGLE_WEB_CLIENT_ID);
+    return;
+  }
+
+  // 2. Normal browser / PWA me popup use karo (Chrome jaisa)
+  const isWebView = /wv/.test(navigator.userAgent) && /Android/.test(navigator.userAgent);
+  
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
+
+  if (isWebView) {
+    // APK / WebView me popup block hota hai — redirect use karo
+    auth.signInWithRedirect(provider).catch(err => {
+      msg.textContent = "Sign-in failed: " + (err.message || "try again");
+    });
+    return;
+  }
+
+  // Chrome / browser me popup
   auth.signInWithPopup(provider).catch(err => {
-    if (err && err.code === "auth/popup-blocked") auth.signInWithRedirect(provider).catch(e2 => { msg.textContent = e2.message || "Sign-in failed."; });
-    else msg.textContent = (err && err.message) ? err.message : "Sign-in failed. Try again.";
+    if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")) {
+      auth.signInWithRedirect(provider);
+    } else {
+      msg.textContent = (err && err.message) ? err.message : "Sign-in failed. Try again.";
+    }
   });
 }
-window.onNativeGoogleToken = function (idToken) {
-  if (!idToken) return;
-  const credential = firebase.auth.GoogleAuthProvider.credential(idToken);
-  auth.signInWithCredential(credential).catch(err => { document.getElementById("loginMessage").textContent = err.message || "Native sign-in failed."; });
-};
-window.onNativeGoogleIdToken = window.onNativeGoogleToken;
-auth.getRedirectResult().catch(() => {});
-
-auth.onAuthStateChanged(user => {
-  if (user) {
-    currentUser = user;
-    document.getElementById("loginScreen").style.display = "none";
-    const done = localStorage.getItem("nova_setup_done_" + user.uid);
-    if (!done) {
-      document.getElementById("setupScreen").style.display = "flex";
-      document.getElementById("setupNameInput").value = user.displayName || "";
-      const base = (user.displayName || "user").toLowerCase().replace(/\s+/g, "").replace(/[^a-z0-9_]/g, "");
-      document.getElementById("setupHandleInput").value = "@" + base;
-    } else openMainApp();
-  } else {
-    currentUser = null;
-    document.getElementById("loginScreen").style.display = "flex";
-    document.getElementById("setupScreen").style.display = "none";
-    document.getElementById("mainApp").style.display = "none";
-  }
-});
-
 function saveChannelSetup() {
   if (!currentUser) return;
   const name = document.getElementById("setupNameInput").value.trim();
