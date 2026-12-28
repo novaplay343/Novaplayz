@@ -18,7 +18,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 #loginScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 22px;text-align:center}
 .logo{font-size:44px;font-weight:800;background:linear-gradient(135deg,#c084fc,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px}
 .tagline{font-size:15px;color:#c084fc;margin-top:8px;margin-bottom:56px;opacity:.9}
-.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:310px;padding:15px 20px;background:#fff;color:#1a1a1a;border:none;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:310px;padding:15px 20px;background:#fff;color:#1a1a1a;border:none;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.4);z-index:10}
 .google-btn img{width:22px;height:22px}
 #loginMessage{margin-top:18px;color:#ff6b6b;font-size:13px;max-width:320px;line-height:1.4}
 
@@ -48,8 +48,12 @@ video::-webkit-media-controls-download-button{display:none!important}
 .empty-state p{font-size:13px;line-height:1.5}
 .home-banner-ad{margin:10px 16px;display:flex;justify-content:center;align-items:center;min-height:50px;background:rgba(255,255,255,.03);border-radius:10px;overflow:hidden}
 
+/* FEED BANNER AD (har 5 long video ke baad) */
+.feed-banner-ad{margin:16px 0;display:flex;justify-content:center;align-items:center;min-height:50px;background:rgba(255,255,255,.03);border-radius:14px;border:1px dashed rgba(192,132,252,.25);overflow:hidden;padding:10px}
+.feed-banner-ad iframe{width:320px;height:50px;border:none;background:#fff;border-radius:8px}
+
 /* SHORTS ROW */
-.shorts-row{display:flex;gap:10px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none}
+.shorts-row{display:flex;gap:10px;padding:0 16px 14px;overflow-x:auto}
 .short-card{flex-shrink:0;width:112px;height:200px;border-radius:14px;overflow:hidden;position:relative;background:#1a0a30;cursor:pointer;border:1px solid rgba(192,132,252,.2)}
 .short-card video,.short-card img{width:100%;height:100%;object-fit:cover;display:block}
 .short-card .short-play{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;padding:4px 8px;border-radius:20px;font-size:10px;display:flex;align-items:center;gap:4px}
@@ -86,7 +90,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .nav-item.active{color:#c084fc}
 .nav-dp{width:26px;height:26px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(192,132,252,.2);font-size:12px;font-weight:700;color:#c084fc}
 .nav-dp img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.nav-item.active .nav-dp{border:2px solid #c084fc}
 .nav-badge{position:absolute;top:0;right:14px;background:#ff2e4d;color:#fff;font-size:8px;font-weight:700;min-width:14px;height:14px;border-radius:7px;display:none;align-items:center;justify-content:center;padding:0 3px}
 
 /* SHORTS PLAYER */
@@ -130,7 +133,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 .watch-action.liked{color:#ff2e4d}
 .watch-action.saved{color:#c084fc}
 .watch-section-title{font-size:14px;font-weight:700;color:#c084fc;margin-bottom:10px;margin-top:6px}
-.shorts-horizontal{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;scrollbar-width:none;padding-bottom:4px}
+.shorts-horizontal{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;padding-bottom:4px}
 .shorts-horizontal .short-card{width:104px;height:185px}
 .more-video-card{display:flex;gap:12px;margin-bottom:12px;cursor:pointer;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;border:1px solid rgba(192,132,252,.12);position:relative}
 .more-video-thumb{width:138px;aspect-ratio:16/9;background:#1a0a30;flex-shrink:0;overflow:hidden}
@@ -166,7 +169,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 .recent-long-thumb{width:84px;aspect-ratio:16/9;background:#1a0a30;border-radius:8px;overflow:hidden;flex-shrink:0}
 .recent-long-thumb video,.recent-long-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .recent-long-title{font-size:12px;color:#fff;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.recent-shorts-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+.recent-shorts-row{display:flex;gap:8px;overflow-x:auto;padding-top:4px}
 .recent-short-thumb{width:58px;height:103px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#1a0a30;cursor:pointer}
 .recent-short-thumb video,.recent-short-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -249,7 +252,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .comment-time{font-size:11px;color:rgba(255,255,255,.4)}
 .comment-input-row{display:flex;gap:10px;padding:12px 16px;border-top:1px solid rgba(192,132,252,.15);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
 .comment-input{flex:1;padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:20px;color:#fff;font-size:13px;outline:none}
-.comment-input::placeholder{color:rgba(255,255,255,.35)}
 .comment-send{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
 /* BOTTOM SHEETS */
@@ -267,9 +269,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .search-input-row{display:flex;gap:10px;margin-bottom:16px}
 .search-main-input{flex:1;padding:12px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.3);border-radius:12px;color:#fff;font-size:14px;outline:none}
 .voice-btn{width:46px;height:46px;border-radius:12px;background:rgba(192,132,252,.12);color:#c084fc;border:none;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.voice-btn.listening{background:#ff2e4d;color:#fff;animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-
 .ai-mode-tabs{display:flex;gap:10px;margin-bottom:16px}
 .ai-tab{flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);color:#a78bfa;font-size:13px;font-weight:600;cursor:pointer}
 .ai-tab.active{background:rgba(147,51,234,.3);border-color:#c084fc;color:#c084fc}
@@ -310,7 +309,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 /* AD OVERLAY */
 #adOverlay{display:none;position:fixed;inset:0;background:#000;z-index:2000;flex-direction:column;align-items:center;justify-content:center}
 #adOverlay.open{display:flex}
-.ad-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.15);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:5px;z-index:5}
+.ad-badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.15);color:#fff;font-size:10px;font-weight:700;padding:4px 9px;border-radius:5px;z-index:5}
 .ad-frame-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000}
 .ad-frame-wrap iframe{width:100%;height:100%;border:none;background:#fff}
 .ad-skip{position:absolute;bottom:22px;right:18px;padding:10px 20px;border-radius:24px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;font-weight:600;cursor:pointer;z-index:5}
@@ -405,9 +404,7 @@ video::-webkit-media-controls-download-button{display:none!important}
     <div id="watchPage">
       <div class="watch-sticky-player">
         <button class="watch-back" onclick="closeWatchPage()"><i class="fas fa-arrow-left"></i></button>
-        <div class="watch-player">
-          <video id="watchVideo" playsinline controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video>
-        </div>
+        <div class="watch-player"><video id="watchVideo" playsinline controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video></div>
       </div>
       <div class="watch-content">
         <div class="watch-title-row">
@@ -430,11 +427,7 @@ video::-webkit-media-controls-download-button{display:none!important}
     </div>
 
     <div id="accountPage" class="sub-page">
-      <div class="account-header">
-        <div class="account-avatar" id="accountAvatar">U</div>
-        <div class="account-name" id="accountName">User</div>
-        <div class="account-handle" id="accountHandle">@user</div>
-      </div>
+      <div class="account-header"><div class="account-avatar" id="accountAvatar">U</div><div class="account-name" id="accountName">User</div><div class="account-handle" id="accountHandle">@user</div></div>
       <div class="account-menu">
         <button class="account-row" onclick="openEditChannel()"><i class="fas fa-user-edit row-icon"></i><span>Account</span><i class="fas fa-chevron-right arrow"></i></button>
         <button class="account-row" onclick="openSavedPage()"><i class="fas fa-bookmark row-icon"></i><span>Save Video</span><i class="fas fa-chevron-right arrow"></i></button>
@@ -450,32 +443,15 @@ video::-webkit-media-controls-download-button{display:none!important}
       </div>
     </div>
 
-    <div id="historyPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('historyPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">History</div><button class="clear-btn" onclick="clearHistory()">Clear</button></div>
-      <div id="historyLongList"></div>
-      <div class="watch-section-title" style="margin-top:16px;">Shorts</div>
-      <div class="shorts-horizontal" id="historyShortsList"></div>
-    </div>
+    <div id="historyPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('historyPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">History</div><button class="clear-btn" onclick="clearHistory()">Clear</button></div><div id="historyLongList"></div><div class="watch-section-title" style="margin-top:16px;">Shorts</div><div class="shorts-horizontal" id="historyShortsList"></div></div>
 
-    <div id="savedPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('savedPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Saved Videos</div></div>
-      <div id="savedList"></div>
-    </div>
+    <div id="savedPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('savedPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Saved Videos</div></div><div id="savedList"></div></div>
 
-    <div id="yourVideosPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('yourVideosPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Your Videos</div></div>
-      <div id="yourVideosList"></div>
-    </div>
+    <div id="yourVideosPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('yourVideosPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Your Videos</div></div><div id="yourVideosList"></div></div>
 
-    <div id="videoAnalyticsPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('videoAnalyticsPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Analytics</div></div>
-      <div id="videoAnalyticsContent"></div>
-    </div>
+    <div id="videoAnalyticsPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('videoAnalyticsPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Analytics</div></div><div id="videoAnalyticsContent"></div></div>
 
-    <div id="myNovasPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('myNovasPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">My Novas</div></div>
-      <div id="myNovasList"></div>
-    </div>
+    <div id="myNovasPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('myNovasPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">My Novas</div></div><div id="myNovasList"></div></div>
 
     <div id="editChannelPage" class="sub-page">
       <div class="page-header"><button class="page-back" onclick="closeSubPage('editChannelPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Edit Channel</div></div>
@@ -496,58 +472,24 @@ video::-webkit-media-controls-download-button{display:none!important}
 
     <div id="searchPage" class="sub-page">
       <div class="page-header"><button class="page-back" onclick="closeSubPage('searchPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Search</div></div>
-      <div class="search-input-row">
-        <input type="text" class="search-main-input" id="searchMainInput" placeholder="Search videos, shorts, creators..." oninput="performSearch()">
-        <button class="voice-btn" id="voiceBtn" onclick="startVoiceSearch()"><i class="fas fa-microphone"></i></button>
-      </div>
+      <div class="search-input-row"><input type="text" class="search-main-input" id="searchMainInput" placeholder="Search videos, shorts, creators..." oninput="performSearch()"><button class="voice-btn" id="voiceBtn" onclick="startVoiceSearch()"><i class="fas fa-microphone"></i></button></div>
       <div id="searchResults"></div>
       <div id="searchRelated" class="hidden"><div class="watch-section-title">Related videos</div><div id="searchRelatedList"></div></div>
     </div>
 
     <div id="aiPage" class="sub-page">
       <div class="page-header"><button class="page-back" onclick="closeSubPage('aiPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Nova AI Assistant</div></div>
-      <div class="ai-mode-tabs">
-        <button class="ai-tab active" id="aiTabDiscover" onclick="switchAIMode('discover')">Video Discovery</button>
-        <button class="ai-tab" id="aiTabChat" onclick="switchAIMode('chat')">AI Chat</button>
-      </div>
-      <div id="aiDiscoverMode">
-        <div class="search-input-row">
-          <input type="text" class="search-main-input" id="aiQueryInput" placeholder="What do you want to watch?">
-          <button class="voice-btn" onclick="startAIVoiceSearch()"><i class="fas fa-microphone"></i></button>
-        </div>
-        <button class="publish-btn" onclick="runAIDiscovery()">Find Videos</button>
-        <div class="ai-results" id="aiResults"></div>
-      </div>
-      <div id="aiChatMode" class="hidden">
-        <div class="ai-chat-box" id="aiChatMessages"></div>
-        <div class="search-input-row">
-          <input type="text" class="search-main-input" id="aiChatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendAIChat()">
-          <button class="voice-btn" onclick="sendAIChat()"><i class="fas fa-paper-plane"></i></button>
-        </div>
-      </div>
+      <div class="ai-mode-tabs"><button class="ai-tab active" id="aiTabDiscover" onclick="switchAIMode('discover')">Video Discovery</button><button class="ai-tab" id="aiTabChat" onclick="switchAIMode('chat')">AI Chat</button></div>
+      <div id="aiDiscoverMode"><div class="search-input-row"><input type="text" class="search-main-input" id="aiQueryInput" placeholder="What do you want to watch?"><button class="voice-btn" onclick="startAIVoiceSearch()"><i class="fas fa-microphone"></i></button></div><button class="publish-btn" onclick="runAIDiscovery()">Find Videos</button><div class="ai-results" id="aiResults"></div></div>
+      <div id="aiChatMode" class="hidden"><div class="ai-chat-box" id="aiChatMessages"></div><div class="search-input-row"><input type="text" class="search-main-input" id="aiChatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendAIChat()"><button class="voice-btn" onclick="sendAIChat()"><i class="fas fa-paper-plane"></i></button></div></div>
     </div>
 
-    <div id="creatorsPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('creatorsPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Creators</div></div>
-      <div id="creatorsList"></div>
-    </div>
-
-    <div id="videoPage" class="sub-page">
-      <div class="page-header"><div class="page-title">Videos</div></div>
-      <div id="videoList"></div>
-    </div>
-
-    <div id="sharedVideoPage" class="sub-page">
-      <div class="page-header"><button class="page-back" onclick="closeSubPage('sharedVideoPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Shared Video</div></div>
-      <div id="sharedVideoContent"></div>
-    </div>
+    <div id="creatorsPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('creatorsPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Creators</div></div><div id="creatorsList"></div></div>
+    <div id="videoPage" class="sub-page"><div class="page-header"><div class="page-title">Videos</div></div><div id="videoList"></div></div>
+    <div id="sharedVideoPage" class="sub-page"><div class="page-header"><button class="page-back" onclick="closeSubPage('sharedVideoPage')"><i class="fas fa-arrow-left"></i></button><div class="page-title">Shared Video</div></div><div id="sharedVideoContent"></div></div>
 
     <div id="channelPage" class="sub-page">
-      <div class="page-header">
-        <button class="page-back" onclick="closeChannelPage()"><i class="fas fa-arrow-left"></i></button>
-        <div class="page-title" id="channelPageTitle">Channel</div>
-        <button class="page-back" onclick="openSearchPage()"><i class="fas fa-search"></i></button>
-      </div>
+      <div class="page-header"><button class="page-back" onclick="closeChannelPage()"><i class="fas fa-arrow-left"></i></button><div class="page-title" id="channelPageTitle">Channel</div><button class="page-back" onclick="openSearchPage()"><i class="fas fa-search"></i></button></div>
       <div class="channel-banner">Channel Banner</div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
         <div class="creator-avatar" id="channelAvatar" style="width:72px;height:72px;font-size:26px;">U</div>
@@ -601,17 +543,11 @@ video::-webkit-media-controls-download-button{display:none!important}
 
   <div id="mediaPicker">
     <div class="media-picker-header"><button class="page-back" onclick="closeMediaPicker()"><i class="fas fa-arrow-left"></i></button><div class="page-title">Select Media</div></div>
-    <div class="media-picker-tabs">
-      <button class="media-tab active" id="mediaTabPhotos" onclick="switchMediaTab('photos')">Photos</button>
-      <button class="media-tab" id="mediaTabVideos" onclick="switchMediaTab('videos')">Videos</button>
-    </div>
+    <div class="media-picker-tabs"><button class="media-tab active" id="mediaTabPhotos" onclick="switchMediaTab('photos')">Photos</button><button class="media-tab" id="mediaTabVideos" onclick="switchMediaTab('videos')">Videos</button></div>
     <input type="file" id="fileInputPhotos" accept="image/*" multiple style="display:none" onchange="handleFileSelect(event)">
     <input type="file" id="fileInputVideos" accept="video/*" multiple style="display:none" onchange="handleFileSelect(event)">
     <div class="media-picker-grid" id="mediaPickerGrid"></div>
-    <div class="picker-bottom-bar">
-      <button class="picker-action-btn picker-cancel" onclick="closeMediaPicker()">Cancel</button>
-      <button class="picker-action-btn picker-confirm" onclick="confirmMediaSelection()">Select</button>
-    </div>
+    <div class="picker-bottom-bar"><button class="picker-action-btn picker-cancel" onclick="closeMediaPicker()">Cancel</button><button class="picker-action-btn picker-confirm" onclick="confirmMediaSelection()">Select</button></div>
   </div>
 
   <div id="shareSheet">
@@ -634,10 +570,7 @@ video::-webkit-media-controls-download-button{display:none!important}
   <div class="comments-drawer" id="commentsDrawer">
     <div class="drawer-header"><div class="drawer-title">Comments</div><button class="drawer-close" onclick="closeCommentsDrawer()"><i class="fas fa-times"></i></button></div>
     <div class="comments-list" id="commentsList"></div>
-    <div class="comment-input-row">
-      <input type="text" class="comment-input" id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')postComment()">
-      <button class="comment-send" onclick="postComment()"><i class="fas fa-paper-plane"></i></button>
-    </div>
+    <div class="comment-input-row"><input type="text" class="comment-input" id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')postComment()"><button class="comment-send" onclick="postComment()"><i class="fas fa-paper-plane"></i></button></div>
   </div>
 
   <div class="bottom-sheet-overlay" id="bottomSheetOverlay" onclick="closeAllSheets()"></div>
@@ -646,12 +579,7 @@ video::-webkit-media-controls-download-button{display:none!important}
   <div class="bottom-sheet" id="remixSheet"><div class="sheet-handle"></div><div id="remixSheetContent"></div></div>
   <div class="bottom-sheet" id="threeDotsSheet"><div class="sheet-handle"></div><div id="threeDotsContent"></div></div>
 
-  <div id="adOverlay">
-    <div class="ad-badge">AD</div>
-    <button class="ad-close" onclick="closeAdNow()"><i class="fas fa-times"></i></button>
-    <div class="ad-frame-wrap"><iframe id="adFrame" title="Advertisement"></iframe></div>
-    <button class="ad-skip" id="adSkipBtn" onclick="skipAd()">Skip in 5</button>
-  </div>
+  <div id="adOverlay"><div class="ad-badge">AD</div><button class="ad-close" onclick="closeAdNow()"><i class="fas fa-times"></i></button><div class="ad-frame-wrap"><iframe id="adFrame" title="Advertisement"></iframe></div><button class="ad-skip" id="adSkipBtn" onclick="skipAd()">Skip in 5</button></div>
   <div id="toast"></div>
 </div>
 
@@ -671,60 +599,29 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-
 const CLOUDINARY_CLOUD = "knausqam";
 const CLOUDINARY_PRESET = "Nova_upload";
 const GOOGLE_WEB_CLIENT_ID = "";
 
 const NOVA_ADS = {
   socialBarScript: "https://bicea.org/14/411397cfde6ca37f0f0dc1a4c64887f7",
-  bannerScriptUrl: "https://bicea.org/22/8d7c0383b4b00d01703975146cb943a4",
   bannerKey: "8d7c0383b4b00d01703975146cb943a4",
+  bannerScriptUrl: "https://bicea.org/22/8d7c0383b4b00d01703975146cb943a4",
   directLink: "https://arwf.org/4/60a17940bab9132a685bf105a2fb0348",
   skipAfterSeconds: 5, shortsEvery: 15, midrollMinSeconds: 900
 };
 
-let currentUser = null;
-let currentPosts = [];
-let currentShorts = [];
-let currentShortIndex = 0;
-let currentVideoId = null;
-let currentShortId = null;
-let currentChannelId = null;
-let currentChannelTab = "shorts";
-let currentChannelSort = "latest";
-let selectedPostType = "video";
-let selectedMediaFile = null;
-let selectedMediaPreviewURL = null;
-let mediaPickerSelected = [];
-let doubleTapTimer = null;
-let lastTapTime = 0;
-let shortViewsTracked = {};
-let videoHalfWatched = {};
-let shortsViewedCount = 0;
-let aiChatHistory = [];
-let shareData = null;
-let currentCommentsPostId = null;
-let pendingShared = null;
-let adResolve = null;
-let adTimer = null;
-let adActive = false;
-let commentsUnsub = null;
-let postsUnsub = null;
-let commentCountsCache = {};
-let remixContext = null;
-
+let currentUser = null, currentPosts = [], currentShorts = [], currentShortIndex = 0;
+let currentVideoId = null, currentShortId = null, currentChannelId = null;
+let currentChannelTab = "shorts", currentChannelSort = "latest", selectedPostType = "video";
+let selectedMediaFile = null, selectedMediaPreviewURL = null, mediaPickerSelected = [];
+let doubleTapTimer = null, lastTapTime = 0, shortViewsTracked = {}, videoHalfWatched = {};
+let shortsViewedCount = 0, aiChatHistory = [], shareData = null, currentCommentsPostId = null;
+let pendingShared = null, adResolve = null, adTimer = null, adActive = false;
+let commentsUnsub = null, postsUnsub = null, commentCountsCache = {}, remixContext = null;
 const LS_HISTORY = "nova_history";
 
-const BAD_WORDS = [
-  "fuck","shit","bitch","asshole","cunt","dick","pussy","whore","slut","bastard",
-  "sex","porn","nude","naked","xxx","rape","molest","blowjob","handjob","cum",
-  "dildo","orgasm","erotic","hentai","onlyfans","milf","boobs","tits","penis","vagina",
-  "madarchod","madrchod","bhosdi","bhosdike","bhosdiwale","chutiya","chutya","behenchod","behnchod","bhenchod",
-  "bsdk","mc","bc","gandu","gaandu","gaand","gand","lodu","lund","lauda","lawda","chodu","chod","chodna",
-  "randi","rand","kutta","kutti","kamina","kamine","harami","haramkhor","jhatu","tatti","mutth","muth",
-  "bhadwa","bhadwe","bhosda","chudai","chud","chodo","pel","pelna","nanga","nangi","nangapan"
-];
+const BAD_WORDS = ["fuck","shit","bitch","asshole","cunt","dick","pussy","whore","slut","bastard","sex","porn","nude","naked","xxx","rape","molest","blowjob","handjob","cum","dildo","orgasm","erotic","hentai","onlyfans","milf","boobs","tits","penis","vagina","madarchod","madrchod","bhosdi","bhosdike","bhosdiwale","chutiya","chutya","behenchod","behnchod","bhenchod","bsdk","mc","bc","gandu","gaandu","gaand","gand","lodu","lund","lauda","lawda","chodu","chod","chodna","randi","rand","kutta","kutti","kamina","kamine","harami","haramkhor","jhatu","tatti","mutth","muth","bhadwa","bhadwe","bhosda","chudai","chud","chodo","pel","pelna","nanga","nangi","nangapan"];
 const BAD_DEVANAGARI = ["गांड","गांडू","चूतिया","चूत","भोसड़ी","भोसडी","मादरचोद","बहनचोद","लंड","लौड़ा","रंडी","कुत्ता","कुत्ते","हरामी","कमीना","चोद","चुदाई","तत्ती","भडवा"];
 
 function containsBadWords(text) {
@@ -742,8 +639,7 @@ function maskBadWords(text) {
   for (let i = 0; i < BAD_DEVANAGARI.length; i++) if (out.includes(BAD_DEVANAGARI[i])) out = out.split(BAD_DEVANAGARI[i]).join("****👍");
   const tokens = out.split(/(\s+)/);
   for (let i = 0; i < tokens.length; i++) {
-    const raw = tokens[i];
-    if (!raw || /^\s+$/.test(raw)) continue;
+    const raw = tokens[i]; if (!raw || /^\s+$/.test(raw)) continue;
     const clean = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
     if (clean && BAD_WORDS.indexOf(clean) !== -1) tokens[i] = "****👍";
   }
@@ -775,12 +671,6 @@ function getInitials(name) {
   return parts.slice(0, 2).map(w => w[0]).join("").toUpperCase();
 }
 function escapeHTML(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
-function isAndroidWebView() { return /wv/.test(navigator.userAgent) && /Android/.test(navigator.userAgent); }
-function hasAndroidBridge() {
-  return !!((window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") ||
-            (window.Android && typeof window.Android.googleSignIn === "function") ||
-            (window.WebToApkAuth && typeof window.WebToApkAuth.signInWithGoogle === "function"));
-}
 function getDpUrl(authorId) { return authorId ? (localStorage.getItem("nova_dp_" + authorId) || null) : null; }
 function avatarHTML(authorId, authorName) {
   const dp = getDpUrl(authorId);
@@ -814,18 +704,12 @@ function injectHomeBannerAd() {
   slot.innerHTML = ""; slot.appendChild(iframe);
 }
 
-/* ===== LOGIN (FIXED — pehle jaisa popup, redirect sirf fallback) ===== */
 function handleGoogleLogin() {
-  const msg = document.getElementById("loginMessage");
-  msg.textContent = "";
-  if (window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") { window.NovaAndroid.googleSignIn(); return; }
-  if (window.Android && typeof window.Android.googleSignIn === "function") { window.Android.googleSignIn(); return; }
-  if (window.WebToApkAuth && typeof window.WebToApkAuth.signInWithGoogle === "function") { window.WebToApkAuth.signInWithGoogle(GOOGLE_WEB_CLIENT_ID); return; }
-  if (isAndroidWebView() && !hasAndroidBridge()) { msg.textContent = "Google Sign-In is not available in this WebView. Please use the app's native sign-in."; return; }
+  const msg = document.getElementById("loginMessage"); msg.textContent = "";
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   auth.signInWithPopup(provider).catch(err => {
-    if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")) {
+    if (err && err.code === "auth/popup-blocked") {
       auth.signInWithRedirect(provider).catch(e2 => { msg.textContent = e2.message || "Sign-in failed."; });
     } else {
       msg.textContent = (err && err.message) ? err.message : "Sign-in failed. Try again.";
@@ -927,10 +811,13 @@ function renderHomeShorts() {
     card.onclick = () => openShortsPlayer(s.id); row.appendChild(card);
   });
 }
+
 function renderHomeFeed() {
   const feed = document.getElementById("homeFeed"); feed.innerHTML = "";
   const longPosts = currentPosts.filter(p => p.type === "video" || p.type === "image");
   if (!longPosts.length) { feed.innerHTML = '<div class="empty-state"><i class="fas fa-film"></i><p>No videos yet. Be the first to upload!</p></div>'; return; }
+  let videoCounter = 0;
+
   longPosts.forEach(post => {
     const card = document.createElement("div"); card.className = "feed-card";
     const liked = isPostLiked(post.id); const saved = isPostSaved(post.id);
@@ -963,6 +850,19 @@ function renderHomeFeed() {
     });
     feed.appendChild(card);
     loadCommentCountRealtime(post.id);
+
+    /* HAR 5 LONG VIDEO KE BAAD BANNER AD (320x50) */
+    videoCounter++;
+    if (videoCounter % 5 === 0) {
+      const adDiv = document.createElement("div");
+      adDiv.className = "feed-banner-ad";
+      const iframe = document.createElement("iframe");
+      iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}</style></head><body>' +
+        '<script type="text/javascript">atOptions={"key":"' + NOVA_ADS.bannerKey + '","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+        '<script type="text/javascript" src="' + NOVA_ADS.bannerScriptUrl + '"><\/script></body></html>';
+      adDiv.appendChild(iframe);
+      feed.appendChild(adDiv);
+    }
   });
 }
 
@@ -976,14 +876,12 @@ function loadCommentCountRealtime(postId) {
       if (currentShortId === postId) { const sc = document.getElementById("shortsCommentCount"); if (sc) sc.textContent = snap.size; }
     }, () => {});
 }
-
 function doubleTapLike(postId, container) {
   const heart = document.createElement("div"); heart.className = "heart-anim";
   heart.innerHTML = '<i class="fas fa-heart"></i>'; container.appendChild(heart);
   setTimeout(() => heart.remove(), 700);
   if (!isPostLiked(postId)) toggleLike(postId, null, true);
 }
-
 function isPostLiked(postId) { if (!currentUser) return false; return localStorage.getItem("nova_liked_" + currentUser.uid + "_" + postId) === "1"; }
 function isPostSaved(postId) { if (!currentUser) return false; return localStorage.getItem("nova_saved_" + currentUser.uid + "_" + postId) === "1"; }
 function toggleLike(postId, btn, forceLike) {
@@ -1045,7 +943,6 @@ function openComments(postId) {
       renderComments(comments);
       db.collection("posts").doc(postId).update({ comments: comments.length }).catch(() => {});
     }, err => {
-      console.error(err);
       list.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Could not load comments</p></div>';
     });
 }
@@ -1120,7 +1017,6 @@ function loadShortAt(idx) {
   document.getElementById("shortsLikeBtn").classList.toggle("liked", isPostLiked(s.id));
   document.getElementById("shortsSaveBtn").classList.toggle("saved", isPostSaved(s.id));
   updateShortsNovasBtn();
-
   if (!shortViewsTracked[s.id]) {
     shortViewsTracked[s.id] = true;
     const newViews = (Number(s.views) || 0) + 1;
@@ -1417,13 +1313,11 @@ async function openVideoAnalytics(postId) {
   if (!post) { showToast("Video not found"); return; }
   const container = document.getElementById("videoAnalyticsContent");
   container.innerHTML = '<div class="spinner"></div>';
-
   let likesCount = Number(post.likes) || 0;
   let commentsCount = commentCountsCache[post.id] || Number(post.comments) || 0;
   let savesCount = Number(post.saves) || 0;
   let viewsCount = Number(post.views) || 0;
   let novasFromVideo = 0;
-
   try {
     const [cSnap, nSnap] = await Promise.all([
       db.collection("comments").where("postId", "==", postId).get(),
@@ -1433,19 +1327,13 @@ async function openVideoAnalytics(postId) {
     let totalNovas = 0;
     nSnap.forEach(d => { if (d.data().toAuthorId === post.authorId) totalNovas++; });
     novasFromVideo = totalNovas;
-  } catch (e) { console.warn("Analytics fetch err:", e); }
-
-  const points = [];
-  const maxVal = Math.max(viewsCount, 10);
+  } catch (e) {}
+  const points = []; const maxVal = Math.max(viewsCount, 10);
   for (let i = 0; i < 14; i++) { const factor = (i / 13); const noise = Math.random() * 0.3 + 0.7; points.push(Math.round(maxVal * factor * noise)); }
   points[points.length - 1] = viewsCount;
-
-  const W = 300, H = 120, pad = 10;
-  const stepX = (W - pad * 2) / (points.length - 1);
-  const maxY = Math.max(...points, 1);
+  const W = 300, H = 120, pad = 10; const stepX = (W - pad * 2) / (points.length - 1); const maxY = Math.max(...points, 1);
   const coords = points.map((v, i) => { const x = pad + i * stepX; const y = H - pad - (v / maxY) * (H - pad * 2); return x.toFixed(1) + "," + y.toFixed(1); }).join(" ");
   const areaCoords = pad + "," + (H - pad) + " " + coords + " " + (W - pad) + "," + (H - pad);
-
   container.innerHTML =
     '<div class="analytics-card">' +
       '<div class="analytics-sub">' + escapeHTML(maskBadWords(post.title || "Untitled")) + '</div>' +
@@ -1991,19 +1879,16 @@ async function publishPost() {
   if (!title) { showToast("Enter a title"); return; }
   const remixOpt = localStorage.getItem("nova_remix_option");
   if (containsBadWords(title) || containsBadWords(desc)) { showToast("Upload blocked: inappropriate or adult content"); return; }
-
   const publishBtn = document.getElementById("publishBtn");
   if (!remixOpt) {
     publishBtn.disabled = true; publishBtn.textContent = "Checking copyright...";
     const isCopy = await checkCopyrightBeforeUpload(title, desc, selectedMediaFile);
     if (isCopy) { publishBtn.disabled = false; publishBtn.textContent = "Publish"; showToast("⚠️ Copyright Strike: Ye video pehle se NovaPlayz par maujood hai!"); return; }
   }
-
   publishBtn.disabled = true; publishBtn.textContent = "Uploading...";
   const progressContainer = document.getElementById("uploadProgressContainer");
   const progressFill = document.getElementById("uploadProgressFill");
   progressContainer.classList.add("active");
-
   try {
     let fileToUpload = selectedMediaFile;
     if (selectedMediaFile.type.startsWith("image/")) { try { fileToUpload = await cropImageTo16x9(selectedMediaFile); } catch (e) {} }
@@ -2011,13 +1896,11 @@ async function publishPost() {
     let thumbnailURL = "";
     if (selectedMediaFile.type.startsWith("video/")) thumbnailURL = await generateVideoThumbnail16x9(selectedMediaFile);
     else thumbnailURL = mediaURL;
-
     let finalType = selectedPostType; let finalTitle = title;
     if (remixOpt) {
       finalType = localStorage.getItem("nova_remix_source_type") === "short" ? "short" : "video";
       finalTitle = "Remix: " + title;
     }
-
     const postData = {
       title: finalTitle, description: desc, type: finalType,
       mediaURL, thumbnailURL,
