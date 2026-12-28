@@ -853,7 +853,7 @@ function handleGoogleLogin() {
   const msg = document.getElementById("loginMessage");
   msg.textContent = "";
 
-  // 1. Native Android bridge (agar APK me native Google Sign-In laga ho)
+  // Native Android bridge (agar future me APK me kaam aaye)
   if (window.NovaAndroid && typeof window.NovaAndroid.googleSignIn === "function") {
     window.NovaAndroid.googleSignIn();
     return;
@@ -867,19 +867,21 @@ function handleGoogleLogin() {
     return;
   }
 
-  // 2. Normal browser / PWA me popup use karo (Chrome jaisa)
-  const isWebView = /wv/.test(navigator.userAgent) && /Android/.test(navigator.userAgent);
-  
+  // Chrome / normal browser me seedha popup (pehle jaisa)
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
 
-  if (isWebView) {
-    // APK / WebView me popup block hota hai — redirect use karo
-    auth.signInWithRedirect(provider).catch(err => {
-      msg.textContent = "Sign-in failed: " + (err.message || "try again");
-    });
-    return;
-  }
+  auth.signInWithPopup(provider).catch(err => {
+    // Agar popup block ho to tabhi redirect karo
+    if (err && err.code === "auth/popup-blocked") {
+      auth.signInWithRedirect(provider).catch(e2 => {
+        msg.textContent = e2.message || "Sign-in failed.";
+      });
+    } else {
+      msg.textContent = (err && err.message) ? err.message : "Sign-in failed. Try again.";
+    }
+  });
+}
 
   // Chrome / browser me popup
   auth.signInWithPopup(provider).catch(err => {
