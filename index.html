@@ -80,9 +80,9 @@ video::-webkit-media-controls-download-button{display:none!important}
 .nav-badge{position:absolute;top:0;right:16px;background:#ff2e4d;color:#fff;font-size:8px;font-weight:700;min-width:14px;height:14px;border-radius:7px;display:none;align-items:center;justify-content:center;padding:0 3px}
 
 #shortsPlayer{display:none;position:fixed;inset:0;background:#000;z-index:500}
-.shorts-video-container{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.shorts-video-container{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .shorts-video-container video{width:100%;height:100%;object-fit:contain;background:#000}
-.shorts-tap-layer{position:absolute;top:0;left:0;right:76px;bottom:0;z-index:1}
+.shorts-tap-layer{position:absolute;top:0;left:0;right:78px;bottom:0;z-index:1;touch-action:pan-y}
 .shorts-top-bar{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;align-items:center;gap:10px;z-index:6;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)}
 .shorts-top-bar .back-btn,.shorts-top-bar .top-icon{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-size:15px}
 .shorts-pill{background:linear-gradient(135deg,#9333ea,#c084fc);color:#fff;font-size:10px;font-weight:700;padding:5px 11px;border-radius:20px;letter-spacing:1px}
@@ -230,7 +230,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .comment-time{font-size:11px;color:rgba(255,255,255,.4)}
 .comment-input-row{display:flex;gap:10px;padding:12px 16px;border-top:1px solid rgba(192,132,252,.15);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
 .comment-input{flex:1;padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:20px;color:#fff;font-size:13px;outline:none}
-.comment-input::placeholder{color:rgba(255,255,255,.35)}
 .comment-send{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
 .bottom-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:550;display:none}
@@ -297,19 +296,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .remix-option i{font-size:20px;color:#c084fc;width:28px;text-align:center}
 .remix-option .rtitle{font-size:14px;font-weight:600;color:#fff}
 .remix-option .rdesc{font-size:11px;color:#a78bfa;margin-top:2px}
-/* Fixed: make shorts tap layer cover whole video area, exclude right buttons */
-.shorts-tap-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 78px;
-  bottom: 0;
-  z-index: 1;
-  touch-action: pan-y;
-}
-.shorts-video-container {
-  touch-action: pan-y;
-}
 </style>
 </head>
 <body>
@@ -969,7 +955,6 @@ function toggleSave(postId, btn) {
   if (btn) btn.classList.toggle("saved", newSaved);
 }
 
-/* ===== REAL-TIME PUBLIC COMMENTS ===== */
 function openComments(postId) {
   currentCommentsPostId = postId;
   document.getElementById("commentsDrawer").classList.add("open");
@@ -1036,7 +1021,6 @@ function likeComment(commentId) {
   else { localStorage.setItem(key, "1"); ref.update({ likes: firebase.firestore.FieldValue.increment(1) }).catch(() => {}); }
 }
 
-/* ===== SHORTS PLAYER ===== */
 function openShortsPlayer(shortId) {
   const idx = currentShorts.findIndex(p => p.id === shortId);
   if (idx === -1) { showToast("Short not found"); return; }
@@ -1054,7 +1038,6 @@ function loadShortAt(idx) {
   document.getElementById("shortsCreatorAvatar").innerHTML = avatarHTML(s.authorId, s.authorName);
   document.getElementById("shortsCreatorName").textContent = s.authorName || "Unknown";
   document.getElementById("shortsTitle").textContent = s.title || "";
-  document.getElementById("shortsMeta").textContent = formatViews(s.views || 0) + " views · " + formatDate(s.timestamp);
   document.getElementById("shortsLikeCount").textContent = formatViews(s.likes || 0);
   document.getElementById("shortsSaveCount").textContent = (s.saves || 0);
   document.getElementById("shortsCommentCount").textContent = (commentCountsCache[s.id] || s.comments || 0);
@@ -1064,9 +1047,12 @@ function loadShortAt(idx) {
 
   if (!shortViewsTracked[s.id]) {
     shortViewsTracked[s.id] = true;
-    s.views = (s.views || 0) + 1;
-    document.getElementById("shortsMeta").textContent = formatViews(s.views) + " views · " + formatDate(s.timestamp);
-    db.collection("posts").doc(s.id).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
+    const newViews = (Number(s.views) || 0) + 1;
+    s.views = newViews;
+    document.getElementById("shortsMeta").textContent = formatViews(newViews) + " views · " + formatDate(s.timestamp);
+    db.collection("posts").doc(s.id).set({ views: newViews }, { merge: true }).catch(() => {});
+  } else {
+    document.getElementById("shortsMeta").textContent = formatViews(s.views || 0) + " views · " + formatDate(s.timestamp);
   }
   loadCommentCountRealtime(s.id);
   addToHistory(s.id, "short");
@@ -1104,63 +1090,31 @@ function updateShortsNovasBtn() {
 (function initShortsTapAndSwipe() {
   const layer = document.getElementById("shortsTapLayer");
   const container = document.querySelector(".shorts-video-container");
-
-  let startY = 0;
-  let startX = 0;
-  let moved = false;
-
-  /* Tap layer: single tap play/pause, double tap like */
+  let startY = 0, startX = 0, moved = false;
   layer.addEventListener("click", e => {
     const video = document.getElementById("shortsVideo");
     const now = Date.now();
-    if (now - lastTapTime < 300) {
-      clearTimeout(doubleTapTimer);
-      lastTapTime = 0;
-      likeCurrentShortForce();
-    } else {
+    if (now - lastTapTime < 300) { clearTimeout(doubleTapTimer); lastTapTime = 0; likeCurrentShortForce(); }
+    else {
       lastTapTime = now;
       clearTimeout(doubleTapTimer);
-      doubleTapTimer = setTimeout(() => {
-        if (video.paused) video.play().catch(() => {});
-        else video.pause();
-      }, 300);
+      doubleTapTimer = setTimeout(() => { if (video.paused) video.play().catch(() => {}); else video.pause(); }, 300);
     }
   });
-
-  /* Swipe on the WHOLE container so any finger position works.
-     Swipe UP (finger moves up) => NEXT short.
-     Swipe DOWN (finger moves down) => PREVIOUS short. */
-  function onStart(e) {
-    const t = e.touches ? e.touches[0] : e;
-    startY = t.clientY;
-    startX = t.clientX;
-    moved = false;
-  }
-  function onMove(e) {
-    const t = e.touches ? e.touches[0] : e;
-    if (Math.abs(t.clientY - startY) > 10) moved = true;
-  }
-  function onEnd(e) {
+  container.addEventListener("touchstart", e => {
+    const t = e.touches[0]; startY = t.clientY; startX = t.clientX; moved = false;
+  }, { passive: true });
+  container.addEventListener("touchmove", e => {
+    if (Math.abs(e.touches[0].clientY - startY) > 10) moved = true;
+  }, { passive: true });
+  container.addEventListener("touchend", e => {
     if (!moved) return;
-    const t = e.changedTouches ? e.changedTouches[0] : e;
-    const dy = t.clientY - startY;
-    const dx = t.clientX - startX;
+    const t = e.changedTouches[0];
+    const dy = t.clientY - startY, dx = t.clientX - startX;
     if (Math.abs(dy) < 70 || Math.abs(dx) > Math.abs(dy)) return;
-    if (dy < 0) {
-      // Swipe UP -> next short
-      if (currentShortIndex < currentShorts.length - 1) loadShortAt(currentShortIndex + 1);
-      else showToast("Last short");
-    } else {
-      // Swipe DOWN -> previous short
-      if (currentShortIndex > 0) loadShortAt(currentShortIndex - 1);
-      else showToast("First short");
-    }
-  }
-
-  container.addEventListener("touchstart", onStart, { passive: true });
-  container.addEventListener("touchmove", onMove, { passive: true });
-  container.addEventListener("touchend", onEnd, { passive: true });
-  container.addEventListener("touchcancel", onEnd, { passive: true });
+    if (dy < 0) { if (currentShortIndex < currentShorts.length - 1) loadShortAt(currentShortIndex + 1); else showToast("Last short"); }
+    else { if (currentShortIndex > 0) loadShortAt(currentShortIndex - 1); else showToast("First short"); }
+  }, { passive: true });
 })();
 
 function likeCurrentShort() {
@@ -1200,7 +1154,6 @@ function openShortsInfoSheet() {
   document.getElementById("shortsInfoSheet").classList.add("open");
 }
 
-/* ===== WATCH PAGE ===== */
 function openWatchPage(postId) {
   const post = currentPosts.find(p => p.id === postId);
   if (!post) { showToast("Video not found"); return; }
@@ -1220,23 +1173,18 @@ function openWatchPage(postId) {
   loadCommentCountRealtime(postId);
 
   videoHalfWatched[postId] = false;
+  const bumpView = () => {
+    if (videoHalfWatched[postId]) return;
+    videoHalfWatched[postId] = true;
+    post.views = (Number(post.views) || 0) + 1;
+    updateWatchCountsUI(post);
+    db.collection("posts").doc(postId).set({ views: post.views }, { merge: true }).catch(() => {});
+  };
   const onTimeUpdate = () => {
-    if (!videoHalfWatched[postId] && video.duration && video.duration > 0 && video.currentTime >= video.duration * 0.5) {
-      videoHalfWatched[postId] = true;
-      post.views = (post.views || 0) + 1;
-      updateWatchCountsUI(post);
-      db.collection("posts").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
-    }
+    if (!videoHalfWatched[postId] && video.duration && video.duration > 0 && video.currentTime >= video.duration * 0.5) bumpView();
   };
   video.addEventListener("timeupdate", onTimeUpdate);
-  video.addEventListener("ended", () => {
-    if (!videoHalfWatched[postId]) {
-      videoHalfWatched[postId] = true;
-      post.views = (post.views || 0) + 1;
-      updateWatchCountsUI(post);
-      db.collection("posts").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
-    }
-  });
+  video.addEventListener("ended", bumpView);
 
   if (NOVA_ADS.directLink && post.mediaURL) {
     showAd().then(() => {
@@ -1321,12 +1269,10 @@ function openWatchInfoSheet() {
   document.getElementById("watchInfoSheet").classList.add("open");
 }
 
-/* ===== REMIX ===== */
 function openRemixSheet(postId, type) {
   if (!postId) { showToast("Nothing to remix"); return; }
   if (!currentUser) { showToast("Sign in to remix"); return; }
-  const post = currentPosts.find(p => p.id === postId);
-  if (!post) return;
+  const post = currentPosts.find(p => p.id === postId); if (!post) return;
   remixContext = { postId, type, post };
   const content = document.getElementById("remixSheetContent");
   content.innerHTML =
@@ -1338,8 +1284,7 @@ function openRemixSheet(postId, type) {
   document.getElementById("remixSheet").classList.add("open");
 }
 function startRemixOption(option) {
-  closeAllSheets();
-  if (!remixContext) return;
+  closeAllSheets(); if (!remixContext) return;
   const { postId, type, post } = remixContext;
   localStorage.setItem("nova_remix_option", option);
   localStorage.setItem("nova_remix_source_id", postId);
@@ -1347,64 +1292,49 @@ function startRemixOption(option) {
   localStorage.setItem("nova_remix_source_url", post.mediaURL || "");
   localStorage.setItem("nova_remix_source_title", post.title || "");
   localStorage.setItem("nova_remix_source_duration", String(post.duration || 0));
-  /* Open upload modal in Remix mode */
   openUploadModal();
   document.getElementById("uploadModalTitle").textContent = "Remix (" + option.toUpperCase() + ")";
   document.getElementById("uploadTypeRow").style.display = "none";
   selectedPostType = type === "short" ? "short" : "video";
   document.getElementById("uploadTitle").value = "Remix: " + (post.title || "Untitled");
-  /* Show note */
   const container = document.getElementById("uploadPreviewContainer");
   const note = document.createElement("div");
   note.style.cssText = "margin-top:10px;padding:10px;background:rgba(147,51,234,.2);border-radius:10px;font-size:12px;color:#c084fc;";
-  const textMap = {
-    sound: "🎵 Remix Sound: Your new video will use the original audio.",
-    overlay: "🎬 Overlay: Your new video will be muted (no sound).",
-    cut: "✂️ Cut Video: Only the first half of the original video can be used."
-  };
+  const textMap = { sound: "🎵 Remix Sound: Your new video will use the original audio.", overlay: "🎬 Overlay: Your new video will be muted (no sound).", cut: "✂️ Cut Video: Only the first half of the original video can be used." };
   note.textContent = textMap[option];
   container.appendChild(note);
   if (post.mediaURL) {
     const prev = document.createElement("div");
-    prev.className = "preview-container aspect-16-9";
-    prev.style.marginTop = "10px";
+    prev.className = "preview-container aspect-16-9"; prev.style.marginTop = "10px";
     prev.innerHTML = '<video src="' + post.mediaURL + '" muted playsinline controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video>';
     container.appendChild(prev);
   }
 }
-
-/* ===== THREE DOTS MENU ===== */
 function openThreeDotsSheet(postId) {
-  const post = currentPosts.find(p => p.id === postId);
-  if (!post) return;
+  const post = currentPosts.find(p => p.id === postId); if (!post) return;
   const remixOn = localStorage.getItem("nova_remix_on_" + postId) !== "0";
   const content = document.getElementById("threeDotsContent");
   content.innerHTML =
     '<div class="modal-head"><div class="modal-title">Video Options</div><button class="modal-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button></div>' +
-    '<div class="remix-option" onclick="toggleRemixForPost(\'' + postId + '\')">' +
-      '<i class="fas fa-code-branch"></i><div><div class="rtitle">Remix: ' + (remixOn ? "ON" : "OFF") + '</div><div class="rdesc">Allow others to remix this video</div></div></div>' +
-    (currentUser && post.authorId === currentUser.uid ?
-      '<div class="remix-option" onclick="deletePost(\'' + postId + '\')"><i class="fas fa-trash" style="color:#ff2e4d;"></i><div><div class="rtitle" style="color:#ff2e4d;">Delete Video</div><div class="rdesc">Remove permanently</div></div></div>' : '');
+    '<div class="remix-option" onclick="toggleRemixForPost(\'' + postId + '\')"><i class="fas fa-code-branch"></i><div><div class="rtitle">Remix: ' + (remixOn ? "ON" : "OFF") + '</div><div class="rdesc">Allow others to remix this video</div></div></div>' +
+    (currentUser && post.authorId === currentUser.uid ? '<div class="remix-option" onclick="deletePost(\'' + postId + '\')"><i class="fas fa-trash" style="color:#ff2e4d;"></i><div><div class="rtitle" style="color:#ff2e4d;">Delete Video</div><div class="rdesc">Remove permanently</div></div></div>' : '');
   document.getElementById("bottomSheetOverlay").classList.add("open");
   document.getElementById("threeDotsSheet").classList.add("open");
 }
 function toggleRemixForPost(postId) {
   const cur = localStorage.getItem("nova_remix_on_" + postId) !== "0";
   localStorage.setItem("nova_remix_on_" + postId, cur ? "0" : "1");
-  showToast("Remix " + (cur ? "disabled" : "enabled"));
-  closeAllSheets();
+  showToast("Remix " + (cur ? "disabled" : "enabled")); closeAllSheets();
 }
 function deletePost(postId) {
   if (!currentUser) return;
   if (!confirm("Delete this video?")) return;
   db.collection("posts").doc(postId).delete().then(() => {
-    showToast("Video deleted");
-    closeAllSheets();
+    showToast("Video deleted"); closeAllSheets();
     if (currentVideoId === postId) closeWatchPage();
   }).catch(err => showToast("Delete failed: " + err.message));
 }
 
-/* ===== NOVAS ===== */
 function isNovaGiven(fromUid, toAuthorId) { return localStorage.getItem("nova_given_" + fromUid + "_" + toAuthorId) === "1"; }
 function giveNova(authorId, btn) {
   if (!currentUser) { showToast("Sign in to give Novas"); return; }
@@ -1418,8 +1348,7 @@ function giveNova(authorId, btn) {
 }
 function giveNovaFromWatch() {
   if (!currentVideoId) return;
-  const post = currentPosts.find(p => p.id === currentVideoId);
-  if (!post) return;
+  const post = currentPosts.find(p => p.id === currentVideoId); if (!post) return;
   giveNova(post.authorId, document.getElementById("watchNovasBtn"));
 }
 function getChannelNovasCount(authorId) {
@@ -1431,7 +1360,6 @@ function getChannelNovasCount(authorId) {
   return count;
 }
 
-/* ===== CHANNEL PAGE ===== */
 function openChannelPage(authorId) {
   if (!authorId) { showToast("Creator not found"); return; }
   currentChannelId = authorId; currentChannelTab = "shorts"; currentChannelSort = "latest";
@@ -1479,7 +1407,6 @@ function renderChannelGrid() {
   });
 }
 
-/* ===== HISTORY ===== */
 function getHistory() { return JSON.parse(localStorage.getItem(LS_HISTORY) || "[]"); }
 function saveHistory(h) { localStorage.setItem(LS_HISTORY, JSON.stringify(h.slice(0, 50))); }
 function addToHistory(postId, type) { const h = getHistory().filter(x => x.postId !== postId); h.unshift({ postId, type, watchedAt: Date.now() }); saveHistory(h); }
@@ -1526,7 +1453,6 @@ function renderHistoryPage() {
   });
 }
 
-/* ===== ACCOUNT ===== */
 function updateAccountUI() {
   if (!currentUser) return;
   const name = localStorage.getItem("nova_channel_name_" + currentUser.uid) || currentUser.displayName || "User";
@@ -1628,7 +1554,6 @@ function renderMyNovasPage() {
   });
 }
 
-/* ===== SUB PAGES / TABS ===== */
 const SUB_PAGES = ["historyPage","savedPage","yourVideosPage","myNovasPage","editChannelPage","searchPage","aiPage","creatorsPage","videoPage","sharedVideoPage","channelPage"];
 function showSubPage(id) {
   SUB_PAGES.forEach(p => { const el = document.getElementById(p); if (el) el.style.display = (p === id) ? "block" : "none"; });
@@ -1659,7 +1584,6 @@ function switchTab(tab) {
   else if (tab === "account") { updateAccountUI(); document.getElementById("accountPage").style.display = "block"; }
 }
 
-/* ===== SEARCH ===== */
 function openSearchPage() { showSubPage("searchPage"); }
 function scorePost(p, query) {
   const title = (p.title || "").toLowerCase(); const desc = (p.description || "").toLowerCase(); const author = (p.authorName || "").toLowerCase();
@@ -1703,7 +1627,6 @@ function startVoiceSearch() {
   rec.onerror = () => btn.classList.remove("listening"); rec.onend = () => btn.classList.remove("listening"); rec.start();
 }
 
-/* ===== AI ===== */
 function openAIPage() { showSubPage("aiPage"); }
 function switchAIMode(mode) {
   document.getElementById("aiTabDiscover").classList.toggle("active", mode === "discover");
@@ -1760,7 +1683,6 @@ function renderAIChat() {
   div.scrollTop = div.scrollHeight;
 }
 
-/* ===== CREATORS ===== */
 function updateCreatorsBadge() {
   const creators = {}; currentPosts.forEach(p => { if (p.authorId) creators[p.authorId] = true; });
   const count = Object.keys(creators).length; const badge = document.getElementById("creatorsBadge");
@@ -1792,25 +1714,20 @@ function renderVideoPage() {
   });
 }
 
-/* ===== UPLOAD ===== */
 let isRemixUpload = false;
 function openUploadModal() {
   isRemixUpload = !!localStorage.getItem("nova_remix_option");
   document.getElementById("uploadModalTitle").textContent = isRemixUpload ? "Remix" : "Create Post";
   document.getElementById("uploadTypeRow").style.display = isRemixUpload ? "none" : "flex";
   document.getElementById("uploadModal").classList.add("open");
-  if (!isRemixUpload) resetUploadForm();
-  else { document.getElementById("publishBtn").disabled = true; }
+  if (!isRemixUpload) resetUploadForm(); else { document.getElementById("publishBtn").disabled = true; }
 }
 function closeUploadModal() {
   document.getElementById("uploadModal").classList.remove("open");
   if (isRemixUpload) {
-    localStorage.removeItem("nova_remix_option");
-    localStorage.removeItem("nova_remix_source_id");
-    localStorage.removeItem("nova_remix_source_type");
-    localStorage.removeItem("nova_remix_source_url");
-    localStorage.removeItem("nova_remix_source_title");
-    localStorage.removeItem("nova_remix_source_duration");
+    localStorage.removeItem("nova_remix_option"); localStorage.removeItem("nova_remix_source_id");
+    localStorage.removeItem("nova_remix_source_type"); localStorage.removeItem("nova_remix_source_url");
+    localStorage.removeItem("nova_remix_source_title"); localStorage.removeItem("nova_remix_source_duration");
     isRemixUpload = false;
   }
 }
@@ -1894,14 +1811,11 @@ function cropImageTo16x9(file) {
 }
 
 function isDuplicatePost(title, desc, file) {
-  const t = (title || "").trim().toLowerCase();
-  const d = (desc || "").trim().toLowerCase();
-  const fname = file && file.name ? file.name.toLowerCase() : "";
-  const fsize = file && file.size ? file.size : 0;
+  const t = (title || "").trim().toLowerCase(); const d = (desc || "").trim().toLowerCase();
+  const fname = file && file.name ? file.name.toLowerCase() : ""; const fsize = file && file.size ? file.size : 0;
   for (let i = 0; i < currentPosts.length; i++) {
     const p = currentPosts[i];
-    const pt = (p.title || "").trim().toLowerCase();
-    const pd = (p.description || "").trim().toLowerCase();
+    const pt = (p.title || "").trim().toLowerCase(); const pd = (p.description || "").trim().toLowerCase();
     if (pt === t && t.length > 2) return true;
     if (pd === d && d.length > 8) return true;
     if (fname && p.mediaName && p.mediaName.toLowerCase() === fname && p.mediaSize === fsize) return true;
@@ -1935,8 +1849,7 @@ async function publishPost() {
     if (selectedMediaFile.type.startsWith("video/")) thumbnailURL = await generateVideoThumbnail16x9(selectedMediaFile);
     else thumbnailURL = mediaURL;
 
-    let finalType = selectedPostType;
-    let finalTitle = title;
+    let finalType = selectedPostType; let finalTitle = title;
     if (remixOpt) {
       finalType = localStorage.getItem("nova_remix_source_type") === "short" ? "short" : "video";
       finalTitle = "Remix: " + title;
@@ -1949,21 +1862,16 @@ async function publishPost() {
       authorName: localStorage.getItem("nova_channel_name_" + currentUser.uid) || currentUser.displayName || "User",
       authorId: currentUser.uid, timestamp: firebase.firestore.FieldValue.serverTimestamp(),
       likes: 0, comments: 0, shares: 0, views: 0, saves: 0,
-      remixOption: remixOpt || "",
-      remixSourceId: localStorage.getItem("nova_remix_source_id") || ""
+      remixOption: remixOpt || "", remixSourceId: localStorage.getItem("nova_remix_source_id") || ""
     };
     await db.collection("posts").add(postData);
     progressFill.style.width = "100%";
     showToast("Published successfully! 🎉");
-    closeUploadModal();
-    closeAllSheets();
+    closeUploadModal(); closeAllSheets();
     if (remixOpt) {
-      localStorage.removeItem("nova_remix_option");
-      localStorage.removeItem("nova_remix_source_id");
-      localStorage.removeItem("nova_remix_source_type");
-      localStorage.removeItem("nova_remix_source_url");
-      localStorage.removeItem("nova_remix_source_title");
-      localStorage.removeItem("nova_remix_source_duration");
+      localStorage.removeItem("nova_remix_option"); localStorage.removeItem("nova_remix_source_id");
+      localStorage.removeItem("nova_remix_source_type"); localStorage.removeItem("nova_remix_source_url");
+      localStorage.removeItem("nova_remix_source_title"); localStorage.removeItem("nova_remix_source_duration");
     }
   } catch (err) {
     showToast("Upload failed: " + (err.message || "unknown error"));
@@ -2048,7 +1956,6 @@ function closeAllSheets() {
   document.getElementById("threeDotsSheet").classList.remove("open");
 }
 
-/* ===== ADS ===== */
 function showAd() {
   return new Promise(resolve => {
     adResolve = resolve; adActive = true;
