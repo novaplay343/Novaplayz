@@ -37,7 +37,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 .header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;z-index:120;background:rgba(24,9,46,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(192,132,252,.12)}
 .header-logo{font-size:21px;font-weight:800;background:linear-gradient(135deg,#c084fc,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .header-icons{display:flex;gap:10px;align-items:center}
-.header-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(192,132,252,.12);color:#c084fc;font-size:15px;cursor:pointer;border:none}
+.header-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(192,132,252,.12);color:#c084fc;font-size:15px;cursor:pointer;border:none;position:relative}
 .search-bar{margin:12px 16px;display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:12px;padding:11px 14px;gap:10px;cursor:pointer}
 .search-bar i{color:#a78bfa;font-size:14px}
 .search-bar span{color:rgba(255,255,255,.4);font-size:13px}
@@ -47,8 +47,6 @@ video::-webkit-media-controls-download-button{display:none!important}
 .empty-state i{font-size:42px;margin-bottom:12px;color:rgba(192,132,252,.3);display:block}
 .empty-state p{font-size:13px;line-height:1.5}
 .home-banner-ad{margin:10px 16px;display:flex;justify-content:center;align-items:center;min-height:50px;background:rgba(255,255,255,.03);border-radius:10px;overflow:hidden}
-
-/* FEED BANNER AD (har 5 long video ke baad) */
 .feed-banner-ad{margin:16px 0;display:flex;justify-content:center;align-items:center;min-height:50px;background:rgba(255,255,255,.03);border-radius:14px;border:1px dashed rgba(192,132,252,.25);overflow:hidden;padding:10px}
 .feed-banner-ad iframe{width:320px;height:50px;border:none;background:#fff;border-radius:8px}
 
@@ -91,6 +89,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 .nav-dp{width:26px;height:26px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(192,132,252,.2);font-size:12px;font-weight:700;color:#c084fc}
 .nav-dp img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .nav-badge{position:absolute;top:0;right:14px;background:#ff2e4d;color:#fff;font-size:8px;font-weight:700;min-width:14px;height:14px;border-radius:7px;display:none;align-items:center;justify-content:center;padding:0 3px}
+.notif-badge{position:absolute;top:-2px;right:-2px;background:#ff2e4d;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid rgba(24,9,46,.96)}
 
 /* SHORTS PLAYER */
 #shortsPlayer{display:none;position:fixed;inset:0;background:#000;z-index:500}
@@ -125,8 +124,10 @@ video::-webkit-media-controls-download-button{display:none!important}
 .watch-title{flex:1;font-size:17px;font-weight:700;line-height:1.3;cursor:pointer}
 .novas-btn{padding:8px 14px;border-radius:20px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
 .novas-btn.given{background:rgba(192,132,252,.2);color:#c084fc}
-.watch-meta{font-size:13px;color:#a78bfa;margin-bottom:16px}
+.watch-meta{font-size:13px;color:#a78bfa;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .watch-meta .creator-link{color:#c084fc;font-weight:600;cursor:pointer}
+.watch-author-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#c084fc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;overflow:hidden;cursor:pointer;flex-shrink:0}
+.watch-author-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .watch-action-row{display:flex;gap:10px;padding:12px 0;border-top:1px solid rgba(192,132,252,.12);border-bottom:1px solid rgba(192,132,252,.12);margin-bottom:16px}
 .watch-action{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:#a78bfa;font-size:11px;cursor:pointer;padding:6px 0}
 .watch-action i{font-size:19px}
@@ -138,10 +139,9 @@ video::-webkit-media-controls-download-button{display:none!important}
 .more-video-card{display:flex;gap:12px;margin-bottom:12px;cursor:pointer;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;border:1px solid rgba(192,132,252,.12);position:relative}
 .more-video-thumb{width:138px;aspect-ratio:16/9;background:#1a0a30;flex-shrink:0;overflow:hidden}
 .more-video-thumb video,.more-video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.more-video-info{flex:1;padding:8px 34px 8px 0;min-width:0;position:relative}
+.more-video-info{flex:1;padding:8px 10px 8px 0;min-width:0;position:relative}
 .more-video-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .more-video-author{font-size:11px;color:#a78bfa}
-.three-dots-btn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5}
 
 /* SUB PAGES */
 .sub-page{display:none;padding:16px;min-height:100vh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
@@ -203,6 +203,10 @@ video::-webkit-media-controls-download-button{display:none!important}
 .progress-bar-fill{height:100%;background:linear-gradient(90deg,#9333ea,#c084fc);width:0%;transition:width .3s}
 .publish-btn{width:100%;padding:14px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
 .publish-btn:disabled{opacity:.45;cursor:not-allowed}
+.thumb-upload-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.thumb-upload-btn{flex:1;padding:10px;background:rgba(192,132,252,.12);border:1px dashed rgba(192,132,252,.4);border-radius:10px;color:#c084fc;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.thumb-preview{width:60px;height:34px;border-radius:6px;overflow:hidden;background:#0a0414;flex-shrink:0}
+.thumb-preview img{width:100%;height:100%;object-fit:cover}
 
 /* MEDIA PICKER */
 #mediaPicker{display:none;position:fixed;inset:0;background:#0a0414;z-index:800;flex-direction:column}
@@ -300,7 +304,7 @@ video::-webkit-media-controls-download-button{display:none!important}
 .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
 .toggle-switch.on::after{transform:translateX(20px)}
 #channelPage .channel-banner{width:100%;height:120px;border-radius:14px;background:linear-gradient(135deg,#9333ea,#2a0e5a);margin-bottom:16px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:12px;border:1px dashed rgba(192,132,252,.4);cursor:default}
-.channel-grid-item{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#1a0a30;cursor:pointer;position:relative;border:1px solid rgba(192,132,252,.15)}
+.channel-grid-item{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1a0a30;cursor:pointer;position:relative;border:1px solid rgba(192,132,252,.15)}
 .channel-grid-item video,.channel-grid-item img{width:100%;height:100%;object-fit:cover;display:block}
 .channel-grid-item .cg-views{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 6px;border-radius:6px}
 .ch-tab{background:none;border:none;border-radius:0;padding:10px 16px;font-size:14px;font-weight:600;color:#a78bfa;cursor:pointer;border-bottom:2px solid transparent}
@@ -332,6 +336,14 @@ video::-webkit-media-controls-download-button{display:none!important}
 .analytics-val{color:#fff;font-weight:600}
 .spinner{width:24px;height:24px;border:3px solid rgba(192,132,252,.3);border-top-color:#c084fc;border-radius:50%;animation:spin .7s linear infinite;margin:20px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* NOTIFICATIONS */
+#notifDrawer{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:520px;max-height:70vh;background:#1a0a30;border-radius:20px 20px 0 0;z-index:610;transition:transform .3s ease;display:flex;flex-direction:column;border-top:1px solid rgba(192,132,252,.2)}
+#notifDrawer.open{transform:translateX(-50%) translateY(0)}
+.notif-item{padding:12px 16px;border-bottom:1px solid rgba(192,132,252,.1);display:flex;gap:10px;align-items:flex-start}
+.notif-icon{width:36px;height:36px;border-radius:50%;background:rgba(255,196,0,.2);color:#ffc400;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notif-text{font-size:13px;color:#fff;line-height:1.4;flex:1}
+.notif-time{font-size:11px;color:#a78bfa;margin-top:2px}
 </style>
 </head>
 <body>
@@ -356,6 +368,7 @@ video::-webkit-media-controls-download-button{display:none!important}
     <div class="header">
       <div class="header-logo">NovaPlayz</div>
       <div class="header-icons">
+        <button class="header-icon" onclick="openNotifications()" id="notifBtn"><i class="fas fa-bell"></i><span class="notif-badge" id="notifBadge">0</span></button>
         <button class="header-icon" onclick="openAIPage()"><i class="fas fa-robot"></i></button>
         <button class="header-icon" onclick="openSearchPage()"><i class="fas fa-search"></i></button>
         <button class="header-icon" onclick="openUploadModal()"><i class="fas fa-plus"></i></button>
@@ -418,6 +431,7 @@ video::-webkit-media-controls-download-button{display:none!important}
           <button class="watch-action" onclick="openWatchComments()"><i class="fas fa-comment"></i><span id="watchCommentCount">0</span></button>
           <button class="watch-action" onclick="shareWatchVideo()"><i class="fas fa-share"></i><span>Share</span></button>
           <button class="watch-action" onclick="openRemixSheet(currentVideoId, 'video')"><i class="fas fa-code-branch"></i><span>Remix</span></button>
+          <button class="watch-action" id="watchEditBtn" onclick="openEditVideoSheet()" style="display:none;"><i class="fas fa-edit"></i><span>Edit</span></button>
         </div>
         <div class="watch-section-title">Shorts from other creators</div>
         <div class="shorts-horizontal" id="watchShortsRow"></div>
@@ -439,6 +453,7 @@ video::-webkit-media-controls-download-button{display:none!important}
         </div>
         <button class="account-row" onclick="openYourVideosPage()"><i class="fas fa-video row-icon"></i><span>Your Video</span><i class="fas fa-chevron-right arrow"></i></button>
         <button class="account-row" onclick="openMyNovasPage()"><i class="fas fa-star row-icon"></i><span>My Novas</span><i class="fas fa-chevron-right arrow"></i></button>
+        <button class="account-row" onclick="openNotifications()"><i class="fas fa-bell row-icon"></i><span>Notifications</span><i class="fas fa-chevron-right arrow"></i></button>
         <button class="account-row" onclick="handleSignOut()"><i class="fas fa-sign-out-alt row-icon"></i><span>Sign Out</span><i class="fas fa-chevron-right arrow"></i></button>
       </div>
     </div>
@@ -535,7 +550,19 @@ video::-webkit-media-controls-download-button{display:none!important}
       </div>
       <div class="upload-field"><label class="upload-label">Title</label><input type="text" class="upload-input" id="uploadTitle" placeholder="Enter title"></div>
       <div class="upload-field"><label class="upload-label">Description</label><textarea class="upload-input" id="uploadDesc" rows="2" placeholder="Describe your post"></textarea></div>
-      <div class="upload-field" id="uploadMediaField"><label class="upload-label">Media (auto 16:9)</label><button class="media-picker-btn" onclick="openMediaPicker()"><i class="fas fa-photo-video"></i> Select Media</button><div id="uploadPreviewContainer"></div></div>
+      <div class="upload-field" id="uploadMediaField">
+        <label class="upload-label">Media (auto 16:9)</label>
+        <button class="media-picker-btn" onclick="openMediaPicker()"><i class="fas fa-photo-video"></i> Select Media</button>
+        <div id="uploadPreviewContainer"></div>
+      </div>
+      <div class="upload-field" id="uploadThumbField">
+        <label class="upload-label">Custom Thumbnail (optional)</label>
+        <div class="thumb-upload-row">
+          <button class="thumb-upload-btn" onclick="document.getElementById('thumbFileInput').click()"><i class="fas fa-image"></i> Choose Thumbnail</button>
+          <div class="thumb-preview" id="thumbPreview"></div>
+        </div>
+        <input type="file" id="thumbFileInput" accept="image/*" style="display:none" onchange="handleThumbSelect(event)">
+      </div>
       <div class="progress-bar-container" id="uploadProgressContainer"><div class="progress-bar-fill" id="uploadProgressFill"></div></div>
       <button class="publish-btn" id="publishBtn" onclick="publishPost()" disabled>Publish</button>
     </div>
@@ -573,11 +600,16 @@ video::-webkit-media-controls-download-button{display:none!important}
     <div class="comment-input-row"><input type="text" class="comment-input" id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')postComment()"><button class="comment-send" onclick="postComment()"><i class="fas fa-paper-plane"></i></button></div>
   </div>
 
+  <div id="notifDrawer">
+    <div class="drawer-header"><div class="drawer-title">Notifications</div><button class="drawer-close" onclick="closeNotifications()"><i class="fas fa-times"></i></button></div>
+    <div class="comments-list" id="notifList"></div>
+  </div>
+
   <div class="bottom-sheet-overlay" id="bottomSheetOverlay" onclick="closeAllSheets()"></div>
   <div class="bottom-sheet" id="watchInfoSheet"><div class="sheet-handle"></div><div id="watchInfoContent"></div></div>
   <div class="bottom-sheet" id="shortsInfoSheet"><div class="sheet-handle"></div><div id="shortsInfoContent"></div></div>
   <div class="bottom-sheet" id="remixSheet"><div class="sheet-handle"></div><div id="remixSheetContent"></div></div>
-  <div class="bottom-sheet" id="threeDotsSheet"><div class="sheet-handle"></div><div id="threeDotsContent"></div></div>
+  <div class="bottom-sheet" id="editVideoSheet"><div class="sheet-handle"></div><div id="editVideoContent"></div></div>
 
   <div id="adOverlay"><div class="ad-badge">AD</div><button class="ad-close" onclick="closeAdNow()"><i class="fas fa-times"></i></button><div class="ad-frame-wrap"><iframe id="adFrame" title="Advertisement"></iframe></div><button class="ad-skip" id="adSkipBtn" onclick="skipAd()">Skip in 5</button></div>
   <div id="toast"></div>
@@ -614,11 +646,12 @@ const NOVA_ADS = {
 let currentUser = null, currentPosts = [], currentShorts = [], currentShortIndex = 0;
 let currentVideoId = null, currentShortId = null, currentChannelId = null;
 let currentChannelTab = "shorts", currentChannelSort = "latest", selectedPostType = "video";
-let selectedMediaFile = null, selectedMediaPreviewURL = null, mediaPickerSelected = [];
+let selectedMediaFile = null, selectedMediaPreviewURL = null, selectedThumbFile = null, selectedThumbPreviewURL = null;
+let mediaPickerSelected = [];
 let doubleTapTimer = null, lastTapTime = 0, shortViewsTracked = {}, videoHalfWatched = {};
 let shortsViewedCount = 0, aiChatHistory = [], shareData = null, currentCommentsPostId = null;
 let pendingShared = null, adResolve = null, adTimer = null, adActive = false;
-let commentsUnsub = null, postsUnsub = null, commentCountsCache = {}, remixContext = null;
+let commentsUnsub = null, postsUnsub = null, notifUnsub = null, commentCountsCache = {}, remixContext = null;
 const LS_HISTORY = "nova_history";
 
 const BAD_WORDS = ["fuck","shit","bitch","asshole","cunt","dick","pussy","whore","slut","bastard","sex","porn","nude","naked","xxx","rape","molest","blowjob","handjob","cum","dildo","orgasm","erotic","hentai","onlyfans","milf","boobs","tits","penis","vagina","madarchod","madrchod","bhosdi","bhosdike","bhosdiwale","chutiya","chutya","behenchod","behnchod","bhenchod","bsdk","mc","bc","gandu","gaandu","gaand","gand","lodu","lund","lauda","lawda","chodu","chod","chodna","randi","rand","kutta","kutti","kamina","kamine","harami","haramkhor","jhatu","tatti","mutth","muth","bhadwa","bhadwe","bhosda","chudai","chud","chodo","pel","pelna","nanga","nangi","nangapan"];
@@ -677,43 +710,24 @@ function avatarHTML(authorId, authorName) {
   if (dp) return '<img src="' + escapeHTML(dp) + '" alt="">';
   return getInitials(authorName);
 }
-function thumbHTML(post) {
-  if (post.thumbnailURL) return '<img src="' + escapeHTML(post.thumbnailURL) + '" alt="">';
+function thumbHTML(post, force16x9) {
+  const ratioStyle = force16x9 ? "aspect-ratio:16/9;" : "";
+  if (post.thumbnailURL) return '<img src="' + escapeHTML(post.thumbnailURL) + '" style="' + ratioStyle + 'width:100%;height:100%;object-fit:cover;" alt="">';
   if (post.mediaURL) {
-    if (post.type === "image") return '<img src="' + escapeHTML(post.mediaURL) + '" alt="">';
-    return '<video src="' + escapeHTML(post.mediaURL) + '" muted playsinline preload="metadata" controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video>';
+    if (post.type === "image") return '<img src="' + escapeHTML(post.mediaURL) + '" style="' + ratioStyle + 'width:100%;height:100%;object-fit:cover;" alt="">';
+    return '<video src="' + escapeHTML(post.mediaURL) + '" muted playsinline preload="metadata" style="' + ratioStyle + 'width:100%;height:100%;object-fit:cover;" controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video>';
   }
   return '<div style="width:100%;height:100%;background:linear-gradient(135deg,#9333ea,#2a0e5a);display:flex;align-items:center;justify-content:center;color:#c084fc;font-size:30px;"><i class="fas fa-play-circle"></i></div>';
 }
 
-function injectSocialBarAd() {
-  if (document.getElementById("novaSocialBarScript")) return;
-  const s = document.createElement("script"); s.id = "novaSocialBarScript";
-  s.setAttribute("data-cfasync", "false"); s.src = NOVA_ADS.socialBarScript;
-  document.body.appendChild(s);
-}
-function injectHomeBannerAd() {
-  const slot = document.getElementById("homeBannerAdSlot");
-  if (!slot || slot.dataset.loaded === "1") return;
-  slot.dataset.loaded = "1";
-  const iframe = document.createElement("iframe");
-  iframe.style.width = "320px"; iframe.style.height = "50px"; iframe.style.border = "none"; iframe.style.background = "#fff";
-  iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}</style></head><body>' +
-    '<script type="text/javascript">atOptions={"key":"' + NOVA_ADS.bannerKey + '","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
-    '<script type="text/javascript" src="' + NOVA_ADS.bannerScriptUrl + '"><\/script></body></html>';
-  slot.innerHTML = ""; slot.appendChild(iframe);
-}
-
+/* ===== LOGIN ===== */
 function handleGoogleLogin() {
   const msg = document.getElementById("loginMessage"); msg.textContent = "";
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   auth.signInWithPopup(provider).catch(err => {
-    if (err && err.code === "auth/popup-blocked") {
-      auth.signInWithRedirect(provider).catch(e2 => { msg.textContent = e2.message || "Sign-in failed."; });
-    } else {
-      msg.textContent = (err && err.message) ? err.message : "Sign-in failed. Try again.";
-    }
+    if (err && err.code === "auth/popup-blocked") auth.signInWithRedirect(provider).catch(e2 => { msg.textContent = e2.message || "Sign-in failed."; });
+    else msg.textContent = (err && err.message) ? err.message : "Sign-in failed. Try again.";
   });
 }
 window.onNativeGoogleToken = function (idToken) {
@@ -758,13 +772,19 @@ function openMainApp() {
   document.getElementById("loginScreen").style.display = "none";
   document.getElementById("setupScreen").style.display = "none";
   document.getElementById("mainApp").style.display = "block";
-  updateAccountUI(); injectSocialBarAd(); injectHomeBannerAd(); startPostsListener();
+  updateAccountUI();
+  injectSocialBarAd();
+  injectHomeBannerAd();
+  startPostsListener();
+  startNotifListener();
+  saveUserToFirestore();
   if (pendingShared) handlePendingShared();
 }
 function handleSignOut() {
   closeShortsPlayer(); closeWatchPage(); closeAdNow();
   if (postsUnsub) { postsUnsub(); postsUnsub = null; }
   if (commentsUnsub) { commentsUnsub(); commentsUnsub = null; }
+  if (notifUnsub) { notifUnsub(); notifUnsub = null; }
   auth.signOut().then(() => {
     currentUser = null; currentPosts = []; currentShorts = [];
     document.getElementById("mainApp").style.display = "none";
@@ -773,6 +793,54 @@ function handleSignOut() {
   });
 }
 
+async function saveUserToFirestore() {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  const name = localStorage.getItem("nova_channel_name_" + uid) || currentUser.displayName || "User";
+  const handle = localStorage.getItem("nova_channel_handle_" + uid) || "@user";
+  const dp = localStorage.getItem("nova_dp_" + uid) || "";
+  const ref = db.collection("users").doc(uid);
+  try {
+    const snap = await ref.get();
+    const prev = snap.exists ? snap.data() : {};
+    let sessionStart = Date.now();
+    await ref.set({
+      channelName: name, handle, displayName: currentUser.displayName || name, dp,
+      lastActive: Date.now(),
+      sessionCount: (prev.sessionCount || 0) + 1,
+      totalTimeMs: prev.totalTimeMs || 0
+    }, { merge: true });
+    setInterval(async () => {
+      if (document.hidden) return;
+      const diff = Date.now() - sessionStart; sessionStart = Date.now();
+      try {
+        const cur = await ref.get();
+        const c = cur.exists ? cur.data() : {};
+        await ref.set({ totalTimeMs: (c.totalTimeMs || 0) + diff, lastActive: Date.now() }, { merge: true });
+      } catch (e) {}
+    }, 30000);
+  } catch (e) {}
+}
+
+function injectSocialBarAd() {
+  if (document.getElementById("novaSocialBarScript")) return;
+  const s = document.createElement("script"); s.id = "novaSocialBarScript";
+  s.setAttribute("data-cfasync", "false"); s.src = NOVA_ADS.socialBarScript;
+  document.body.appendChild(s);
+}
+function injectHomeBannerAd() {
+  const slot = document.getElementById("homeBannerAdSlot");
+  if (!slot || slot.dataset.loaded === "1") return;
+  slot.dataset.loaded = "1";
+  const iframe = document.createElement("iframe");
+  iframe.style.width = "320px"; iframe.style.height = "50px"; iframe.style.border = "none"; iframe.style.background = "#fff";
+  iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}</style></head><body>' +
+    '<script type="text/javascript">atOptions={"key":"' + NOVA_ADS.bannerKey + '","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+    '<script type="text/javascript" src="' + NOVA_ADS.bannerScriptUrl + '"><\/script></body></html>';
+  slot.innerHTML = ""; slot.appendChild(iframe);
+}
+
+/* ===== POSTS LISTENER ===== */
 function startPostsListener() {
   if (postsUnsub) postsUnsub();
   postsUnsub = db.collection("posts").orderBy("timestamp", "desc").limit(100)
@@ -802,6 +870,49 @@ async function loadPostsFallback() {
   } catch (e) { currentPosts = []; showToast("Could not load feed"); }
 }
 
+/* ===== NOTIFICATIONS ===== */
+function startNotifListener() {
+  if (!currentUser) return;
+  if (notifUnsub) notifUnsub();
+  notifUnsub = db.collection("notifications").where("toUserId", "==", currentUser.uid)
+    .onSnapshot(snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (b.timestamp && b.timestamp.toDate ? b.timestamp.toDate().getTime() : 0) - (a.timestamp && a.timestamp.toDate ? a.timestamp.toDate().getTime() : 0));
+      const unread = list.filter(n => !n.read).length;
+      const badge = document.getElementById("notifBadge");
+      badge.textContent = unread; badge.style.display = unread > 0 ? "flex" : "none";
+      renderNotifList(list);
+    }, () => {});
+}
+function openNotifications() {
+  document.getElementById("notifDrawer").classList.add("open");
+  markAllNotifsRead();
+}
+function closeNotifications() { document.getElementById("notifDrawer").classList.remove("open"); }
+function renderNotifList(list) {
+  const div = document.getElementById("notifList");
+  if (!list || !list.length) {
+    div.innerHTML = '<div class="empty-state"><i class="fas fa-bell-slash"></i><p>No notifications yet</p></div>';
+    return;
+  }
+  div.innerHTML = "";
+  list.forEach(n => {
+    const item = document.createElement("div");
+    item.className = "notif-item";
+    item.innerHTML =
+      '<div class="notif-icon"><i class="fas fa-star"></i></div>' +
+      '<div><div class="notif-text">' + escapeHTML(n.text || "") + '</div>' +
+      '<div class="notif-time">' + formatDate(n.timestamp) + '</div></div>';
+    div.appendChild(item);
+  });
+}
+function markAllNotifsRead() {
+  if (!currentUser) return;
+  db.collection("notifications").where("toUserId", "==", currentUser.uid).get()
+    .then(snap => { snap.forEach(d => { if (!d.data().read) d.ref.update({ read: true }).catch(() => {}); }); }).catch(() => {});
+}
+
+/* ===== HOME ===== */
 function renderHomeShorts() {
   const row = document.getElementById("homeShortsRow"); row.innerHTML = "";
   if (!currentShorts.length) { row.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 4px;">No shorts yet</div>'; return; }
@@ -811,13 +922,11 @@ function renderHomeShorts() {
     card.onclick = () => openShortsPlayer(s.id); row.appendChild(card);
   });
 }
-
 function renderHomeFeed() {
   const feed = document.getElementById("homeFeed"); feed.innerHTML = "";
   const longPosts = currentPosts.filter(p => p.type === "video" || p.type === "image");
   if (!longPosts.length) { feed.innerHTML = '<div class="empty-state"><i class="fas fa-film"></i><p>No videos yet. Be the first to upload!</p></div>'; return; }
   let videoCounter = 0;
-
   longPosts.forEach(post => {
     const card = document.createElement("div"); card.className = "feed-card";
     const liked = isPostLiked(post.id); const saved = isPostSaved(post.id);
@@ -850,18 +959,14 @@ function renderHomeFeed() {
     });
     feed.appendChild(card);
     loadCommentCountRealtime(post.id);
-
-    /* HAR 5 LONG VIDEO KE BAAD BANNER AD (320x50) */
     videoCounter++;
     if (videoCounter % 5 === 0) {
-      const adDiv = document.createElement("div");
-      adDiv.className = "feed-banner-ad";
+      const adDiv = document.createElement("div"); adDiv.className = "feed-banner-ad";
       const iframe = document.createElement("iframe");
       iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}</style></head><body>' +
         '<script type="text/javascript">atOptions={"key":"' + NOVA_ADS.bannerKey + '","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
         '<script type="text/javascript" src="' + NOVA_ADS.bannerScriptUrl + '"><\/script></body></html>';
-      adDiv.appendChild(iframe);
-      feed.appendChild(adDiv);
+      adDiv.appendChild(iframe); feed.appendChild(adDiv);
     }
   });
 }
@@ -882,6 +987,8 @@ function doubleTapLike(postId, container) {
   setTimeout(() => heart.remove(), 700);
   if (!isPostLiked(postId)) toggleLike(postId, null, true);
 }
+
+/* ===== LIKES & SAVES ===== */
 function isPostLiked(postId) { if (!currentUser) return false; return localStorage.getItem("nova_liked_" + currentUser.uid + "_" + postId) === "1"; }
 function isPostSaved(postId) { if (!currentUser) return false; return localStorage.getItem("nova_saved_" + currentUser.uid + "_" + postId) === "1"; }
 function toggleLike(postId, btn, forceLike) {
@@ -926,6 +1033,7 @@ function toggleSave(postId, btn) {
   if (btn) btn.classList.toggle("saved", newSaved);
 }
 
+/* ===== COMMENTS ===== */
 function openComments(postId) {
   currentCommentsPostId = postId;
   document.getElementById("commentsDrawer").classList.add("open");
@@ -942,9 +1050,7 @@ function openComments(postId) {
       commentCountsCache[postId] = comments.length;
       renderComments(comments);
       db.collection("posts").doc(postId).update({ comments: comments.length }).catch(() => {});
-    }, err => {
-      list.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Could not load comments</p></div>';
-    });
+    }, err => { list.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Could not load comments</p></div>'; });
 }
 function closeCommentsDrawer() {
   document.getElementById("commentsDrawer").classList.remove("open");
@@ -994,6 +1100,7 @@ function likeComment(commentId) {
   else { localStorage.setItem(key, "1"); ref.update({ likes: firebase.firestore.FieldValue.increment(1) }).catch(() => {}); }
 }
 
+/* ===== SHORTS PLAYER ===== */
 function openShortsPlayer(shortId) {
   const idx = currentShorts.findIndex(p => p.id === shortId);
   if (idx === -1) { showToast("Short not found"); return; }
@@ -1126,6 +1233,7 @@ function openShortsInfoSheet() {
   document.getElementById("shortsInfoSheet").classList.add("open");
 }
 
+/* ===== WATCH PAGE (DP FIX) ===== */
 function openWatchPage(postId) {
   const post = currentPosts.find(p => p.id === postId);
   if (!post) { showToast("Video not found"); return; }
@@ -1140,6 +1248,10 @@ function openWatchPage(postId) {
   const novasBtn = document.getElementById("watchNovasBtn");
   if (currentUser && post.authorId && isNovaGiven(currentUser.uid, post.authorId)) { novasBtn.classList.add("given"); novasBtn.textContent = "NOVAS GIVEN"; }
   else { novasBtn.classList.remove("given"); novasBtn.textContent = "NOVAS"; }
+  /* Show Edit button only if own video */
+  const editBtn = document.getElementById("watchEditBtn");
+  if (currentUser && post.authorId === currentUser.uid) editBtn.style.display = "flex";
+  else editBtn.style.display = "none";
   loadWatchRelated(post);
   addToHistory(postId, "video");
   loadCommentCountRealtime(postId);
@@ -1167,7 +1279,10 @@ function openWatchPage(postId) {
   } else if (post.mediaURL) video.src = post.mediaURL;
 }
 function updateWatchCountsUI(post) {
+  const dp = getDpUrl(post.authorId);
+  const avatarHTMLStr = dp ? '<img src="' + escapeHTML(dp) + '" alt="">' : getInitials(post.authorName || "U");
   document.getElementById("watchMeta").innerHTML =
+    '<div class="watch-author-avatar" onclick="openChannelPage(\'' + post.authorId + '\')">' + avatarHTMLStr + '</div>' +
     '<span class="creator-link" onclick="openChannelPage(\'' + post.authorId + '\')">' + escapeHTML(maskBadWords(post.authorName || "Unknown")) + '</span> · ' + formatViews(post.views || 0) + ' views · ' + formatDate(post.timestamp);
   document.getElementById("watchLikeCount").textContent = formatViews(post.likes || 0);
   document.getElementById("watchSaveCount").textContent = (post.saves || 0);
@@ -1241,6 +1356,35 @@ function openWatchInfoSheet() {
   document.getElementById("watchInfoSheet").classList.add("open");
 }
 
+/* ===== EDIT VIDEO SHEET (for own videos) ===== */
+function openEditVideoSheet() {
+  if (!currentVideoId) return;
+  const post = currentPosts.find(p => p.id === currentVideoId); if (!post) return;
+  const remixOn = localStorage.getItem("nova_remix_on_" + post.id) !== "0";
+  const content = document.getElementById("editVideoContent");
+  content.innerHTML =
+    '<div class="modal-head"><div class="modal-title">Edit Video</div><button class="modal-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button></div>' +
+    '<div class="remix-option" onclick="openVideoAnalytics(\'' + post.id + '\')"><i class="fas fa-chart-line"></i><div><div class="rtitle">Analytics</div><div class="rdesc">Views graph & Novas earned</div></div></div>' +
+    '<div class="remix-option" onclick="toggleRemixForPost(\'' + post.id + '\')"><i class="fas fa-code-branch"></i><div><div class="rtitle">Remix: ' + (remixOn ? "ON" : "OFF") + '</div><div class="rdesc">Allow others to remix this video</div></div></div>' +
+    '<div class="remix-option" onclick="deletePost(\'' + post.id + '\')"><i class="fas fa-trash" style="color:#ff2e4d;"></i><div><div class="rtitle" style="color:#ff2e4d;">Delete Video</div><div class="rdesc">Remove permanently</div></div></div>';
+  document.getElementById("bottomSheetOverlay").classList.add("open");
+  document.getElementById("editVideoSheet").classList.add("open");
+}
+function toggleRemixForPost(postId) {
+  const cur = localStorage.getItem("nova_remix_on_" + postId) !== "0";
+  localStorage.setItem("nova_remix_on_" + postId, cur ? "0" : "1");
+  showToast("Remix " + (cur ? "disabled" : "enabled")); closeAllSheets();
+}
+function deletePost(postId) {
+  if (!currentUser) return;
+  if (!confirm("Delete this video?")) return;
+  db.collection("posts").doc(postId).delete().then(() => {
+    showToast("Video deleted"); closeAllSheets();
+    if (currentVideoId === postId) closeWatchPage();
+  }).catch(err => showToast("Delete failed: " + err.message));
+}
+
+/* ===== REMIX (FIXED) ===== */
 function openRemixSheet(postId, type) {
   if (!postId) { showToast("Nothing to remix"); return; }
   if (!currentUser) { showToast("Sign in to remix"); return; }
@@ -1281,32 +1425,8 @@ function startRemixOption(option) {
     container.appendChild(prev);
   }
 }
-function openThreeDotsSheet(postId) {
-  const post = currentPosts.find(p => p.id === postId); if (!post) return;
-  const remixOn = localStorage.getItem("nova_remix_on_" + postId) !== "0";
-  const content = document.getElementById("threeDotsContent");
-  content.innerHTML =
-    '<div class="modal-head"><div class="modal-title">Video Options</div><button class="modal-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button></div>' +
-    '<div class="remix-option" onclick="openVideoAnalytics(\'' + postId + '\')"><i class="fas fa-chart-line"></i><div><div class="rtitle">Analytics / Overview</div><div class="rdesc">Views graph & Novas earned from this video</div></div></div>' +
-    '<div class="remix-option" onclick="toggleRemixForPost(\'' + postId + '\')"><i class="fas fa-code-branch"></i><div><div class="rtitle">Remix: ' + (remixOn ? "ON" : "OFF") + '</div><div class="rdesc">Allow others to remix this video</div></div></div>' +
-    (currentUser && post.authorId === currentUser.uid ? '<div class="remix-option" onclick="deletePost(\'' + postId + '\')"><i class="fas fa-trash" style="color:#ff2e4d;"></i><div><div class="rtitle" style="color:#ff2e4d;">Delete Video</div><div class="rdesc">Remove permanently</div></div></div>' : '');
-  document.getElementById("bottomSheetOverlay").classList.add("open");
-  document.getElementById("threeDotsSheet").classList.add("open");
-}
-function toggleRemixForPost(postId) {
-  const cur = localStorage.getItem("nova_remix_on_" + postId) !== "0";
-  localStorage.setItem("nova_remix_on_" + postId, cur ? "0" : "1");
-  showToast("Remix " + (cur ? "disabled" : "enabled")); closeAllSheets();
-}
-function deletePost(postId) {
-  if (!currentUser) return;
-  if (!confirm("Delete this video?")) return;
-  db.collection("posts").doc(postId).delete().then(() => {
-    showToast("Video deleted"); closeAllSheets();
-    if (currentVideoId === postId) closeWatchPage();
-  }).catch(err => showToast("Delete failed: " + err.message));
-}
 
+/* ===== ANALYTICS ===== */
 async function openVideoAnalytics(postId) {
   closeAllSheets(); showSubPage("videoAnalyticsPage");
   const post = currentPosts.find(p => p.id === postId);
@@ -1339,12 +1459,10 @@ async function openVideoAnalytics(postId) {
       '<div class="analytics-sub">' + escapeHTML(maskBadWords(post.title || "Untitled")) + '</div>' +
       '<div style="font-size:14px;color:#a78bfa;margin-bottom:4px;">Views</div>' +
       '<div class="analytics-big">' + formatViews(viewsCount) + '</div>' +
-      '<div class="analytics-sub">Live views of this video</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:120px;display:block;">' +
         '<polygon points="' + areaCoords + '" fill="rgba(192,132,252,0.15)"/>' +
         '<polyline points="' + coords + '" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
       '</svg>' +
-      '<div style="display:flex;justify-content:space-between;font-size:11px;color:#a78bfa;"><span>28 days ago</span><span>Today</span></div>' +
     '</div>' +
     '<div class="analytics-card">' +
       '<div class="analytics-row"><span class="analytics-label">Total Views</span><span class="analytics-val">' + formatViews(viewsCount) + '</span></div>' +
@@ -1356,6 +1474,7 @@ async function openVideoAnalytics(postId) {
     '<button class="publish-btn" onclick="closeSubPage(\'videoAnalyticsPage\')">Close Analytics</button>';
 }
 
+/* ===== NOVAS (WITH NOTIFICATION) ===== */
 function isNovaGiven(fromUid, toAuthorId) { return localStorage.getItem("nova_given_" + fromUid + "_" + toAuthorId) === "1"; }
 function giveNova(authorId, btn) {
   if (!currentUser) { showToast("Sign in to give Novas"); return; }
@@ -1363,7 +1482,17 @@ function giveNova(authorId, btn) {
   if (isNovaGiven(currentUser.uid, authorId)) { showToast("You already gave a Nova to this creator"); if (btn) { btn.classList.add("given"); btn.textContent = "NOVAS GIVEN"; } return; }
   localStorage.setItem("nova_given_" + currentUser.uid + "_" + authorId, "1");
   if (btn) { btn.classList.add("given"); btn.textContent = "NOVAS GIVEN"; }
+  const fromName = localStorage.getItem("nova_channel_name_" + currentUser.uid) || currentUser.displayName || "Someone";
   db.collection("novas").add({ fromUserId: currentUser.uid, toAuthorId: authorId, timestamp: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+  /* Send notification to creator */
+  db.collection("notifications").add({
+    toUserId: authorId,
+    fromUserId: currentUser.uid,
+    text: fromName + " gave you a Nova ⭐",
+    type: "nova",
+    read: false,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(() => {});
   showToast("Nova given! ⭐");
   if (currentChannelId === authorId) renderChannelPage();
 }
@@ -1381,6 +1510,7 @@ function getChannelNovasCount(authorId) {
   return count;
 }
 
+/* ===== CHANNEL PAGE (fixed: videos 16:9) ===== */
 function openChannelPage(authorId) {
   if (!authorId) { showToast("Creator not found"); return; }
   currentChannelId = authorId; currentChannelTab = "shorts"; currentChannelSort = "latest";
@@ -1422,12 +1552,14 @@ function renderChannelGrid() {
   if (!items.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-video"></i><p>No videos yet</p></div>'; return; }
   items.forEach(post => {
     const el = document.createElement("div"); el.className = "channel-grid-item";
-    el.innerHTML = thumbHTML(post) + '<div class="cg-views"><i class="fas fa-eye"></i> ' + formatViews(post.views || 0) + '</div>';
+    /* Videos (non-short) show 16:9, shorts show 9:16 */
+    el.innerHTML = (post.type === "short" ? thumbHTML(post) : thumbHTML(post, true)) + '<div class="cg-views"><i class="fas fa-eye"></i> ' + formatViews(post.views || 0) + '</div>';
     el.onclick = () => { if (post.type === "short") openShortsPlayer(post.id); else openWatchPage(post.id); };
     grid.appendChild(el);
   });
 }
 
+/* ===== HISTORY ===== */
 function getHistory() { return JSON.parse(localStorage.getItem(LS_HISTORY) || "[]"); }
 function saveHistory(h) { localStorage.setItem(LS_HISTORY, JSON.stringify(h.slice(0, 50))); }
 function addToHistory(postId, type) { const h = getHistory().filter(x => x.postId !== postId); h.unshift({ postId, type, watchedAt: Date.now() }); saveHistory(h); }
@@ -1474,6 +1606,7 @@ function renderHistoryPage() {
   });
 }
 
+/* ===== ACCOUNT ===== */
 function updateAccountUI() {
   if (!currentUser) return;
   const name = localStorage.getItem("nova_channel_name_" + currentUser.uid) || currentUser.displayName || "User";
@@ -1554,8 +1687,7 @@ function renderYourVideosPage() {
       '<div class="more-video-info">' +
         '<div class="more-video-title">' + escapeHTML(maskBadWords(post.title || "Untitled")) + '</div>' +
         '<div class="more-video-author">' + formatViews(post.views || 0) + ' views · ' + (post.saves || 0) + ' saves</div>' +
-      '</div>' +
-      '<button class="three-dots-btn" onclick="event.stopPropagation();openThreeDotsSheet(\'' + post.id + '\')"><i class="fas fa-ellipsis-v"></i></button>';
+      '</div>';
     el.onclick = () => { closeSubPage("yourVideosPage"); if (post.type === "short") openShortsPlayer(post.id); else openWatchPage(post.id); };
     list.appendChild(el);
   });
@@ -1579,6 +1711,7 @@ function renderMyNovasPage() {
   });
 }
 
+/* ===== SUB PAGES / TABS ===== */
 const SUB_PAGES = ["historyPage","savedPage","yourVideosPage","videoAnalyticsPage","myNovasPage","editChannelPage","searchPage","aiPage","creatorsPage","videoPage","sharedVideoPage","channelPage"];
 function showSubPage(id) {
   SUB_PAGES.forEach(p => { const el = document.getElementById(p); if (el) el.style.display = (p === id) ? "block" : "none"; });
@@ -1609,6 +1742,7 @@ function switchTab(tab) {
   else if (tab === "account") { updateAccountUI(); document.getElementById("accountPage").style.display = "block"; }
 }
 
+/* ===== SEARCH ===== */
 function openSearchPage() { showSubPage("searchPage"); }
 function scorePost(p, query) {
   const title = (p.title || "").toLowerCase(); const desc = (p.description || "").toLowerCase(); const author = (p.authorName || "").toLowerCase();
@@ -1652,6 +1786,7 @@ function startVoiceSearch() {
   rec.onerror = () => btn.classList.remove("listening"); rec.onend = () => btn.classList.remove("listening"); rec.start();
 }
 
+/* ===== AI ===== */
 function openAIPage() { showSubPage("aiPage"); }
 function switchAIMode(mode) {
   document.getElementById("aiTabDiscover").classList.toggle("active", mode === "discover");
@@ -1708,6 +1843,7 @@ function renderAIChat() {
   div.scrollTop = div.scrollHeight;
 }
 
+/* ===== CREATORS ===== */
 function updateCreatorsBadge() {
   const creators = {}; currentPosts.forEach(p => { if (p.authorId) creators[p.authorId] = true; });
   const count = Object.keys(creators).length; const badge = document.getElementById("creatorsBadge");
@@ -1739,6 +1875,7 @@ function renderVideoPage() {
   });
 }
 
+/* ===== UPLOAD ===== */
 let isRemixUpload = false;
 function openUploadModal() {
   isRemixUpload = !!localStorage.getItem("nova_remix_option");
@@ -1758,14 +1895,17 @@ function closeUploadModal() {
 }
 function resetUploadForm() {
   selectedPostType = "video"; selectedMediaFile = null; selectedMediaPreviewURL = null; mediaPickerSelected = [];
+  selectedThumbFile = null; selectedThumbPreviewURL = null;
   document.getElementById("uploadTitle").value = ""; document.getElementById("uploadDesc").value = "";
   document.getElementById("uploadPreviewContainer").innerHTML = "";
+  document.getElementById("thumbPreview").innerHTML = "";
   document.getElementById("uploadProgressContainer").classList.remove("active");
   document.getElementById("uploadProgressFill").style.width = "0%";
   document.getElementById("publishBtn").disabled = true; document.getElementById("publishBtn").textContent = "Publish";
   document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("selected"));
   document.getElementById("typeVideo").classList.add("selected");
   document.getElementById("uploadMediaField").style.display = "block";
+  document.getElementById("uploadThumbField").style.display = "block";
 }
 function selectPostType(type) {
   selectedPostType = type;
@@ -1775,10 +1915,12 @@ function selectPostType(type) {
   if (btn) btn.classList.add("selected");
   if (type === "live") {
     document.getElementById("uploadMediaField").style.display = "none";
+    document.getElementById("uploadThumbField").style.display = "none";
     document.getElementById("publishBtn").disabled = false;
     showToast("Live streaming feature coming soon! 🎥");
   } else {
     document.getElementById("uploadMediaField").style.display = "block";
+    document.getElementById("uploadThumbField").style.display = "block";
   }
 }
 function openMediaPicker() {
@@ -1827,6 +1969,14 @@ function renderUploadPreview() {
 function toggleAspectPreview() { document.getElementById("previewContainer").classList.toggle("aspect-16-9"); document.getElementById("aspectToggle").classList.toggle("active"); }
 function clearMediaSelection() { selectedMediaFile = null; selectedMediaPreviewURL = null; document.getElementById("uploadPreviewContainer").innerHTML = ""; document.getElementById("publishBtn").disabled = true; }
 
+function handleThumbSelect(e) {
+  const file = e.target.files && e.target.files[0]; if (!file) return;
+  selectedThumbFile = file;
+  const url = URL.createObjectURL(file);
+  selectedThumbPreviewURL = url;
+  document.getElementById("thumbPreview").innerHTML = '<img src="' + url + '">';
+}
+
 function cropImageTo16x9(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1870,6 +2020,21 @@ async function checkCopyrightBeforeUpload(title, desc, file) {
   } catch (e) { return false; }
 }
 
+/* Check short video duration <= 3 min */
+function checkVideoDuration(file) {
+  return new Promise((resolve) => {
+    const video = document.createElement("video");
+    video.preload = "metadata";
+    const url = URL.createObjectURL(file);
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(url);
+      resolve(video.duration || 0);
+    };
+    video.onerror = () => { URL.revokeObjectURL(url); resolve(0); };
+    video.src = url;
+  });
+}
+
 async function publishPost() {
   if (!currentUser) { showToast("Sign in to publish"); return; }
   if (selectedPostType === "live") { showToast("Live Streaming coming soon! 🎥"); closeUploadModal(); return; }
@@ -1878,24 +2043,40 @@ async function publishPost() {
   const desc = document.getElementById("uploadDesc").value.trim();
   if (!title) { showToast("Enter a title"); return; }
   const remixOpt = localStorage.getItem("nova_remix_option");
+
+  /* Short duration check (<= 3 min) */
+  if (selectedPostType === "short" && selectedMediaFile.type.startsWith("video/")) {
+    const dur = await checkVideoDuration(selectedMediaFile);
+    if (dur > 180) { showToast("⚠️ Shorts 3 min se lambi nahi ho sakti!"); return; }
+  }
+
   if (containsBadWords(title) || containsBadWords(desc)) { showToast("Upload blocked: inappropriate or adult content"); return; }
+
   const publishBtn = document.getElementById("publishBtn");
   if (!remixOpt) {
     publishBtn.disabled = true; publishBtn.textContent = "Checking copyright...";
     const isCopy = await checkCopyrightBeforeUpload(title, desc, selectedMediaFile);
     if (isCopy) { publishBtn.disabled = false; publishBtn.textContent = "Publish"; showToast("⚠️ Copyright Strike: Ye video pehle se NovaPlayz par maujood hai!"); return; }
   }
+
   publishBtn.disabled = true; publishBtn.textContent = "Uploading...";
   const progressContainer = document.getElementById("uploadProgressContainer");
   const progressFill = document.getElementById("uploadProgressFill");
   progressContainer.classList.add("active");
+
   try {
     let fileToUpload = selectedMediaFile;
     if (selectedMediaFile.type.startsWith("image/")) { try { fileToUpload = await cropImageTo16x9(selectedMediaFile); } catch (e) {} }
     const mediaURL = await uploadToCloudinary(fileToUpload, pct => { progressFill.style.width = pct + "%"; });
     let thumbnailURL = "";
-    if (selectedMediaFile.type.startsWith("video/")) thumbnailURL = await generateVideoThumbnail16x9(selectedMediaFile);
-    else thumbnailURL = mediaURL;
+    /* Custom thumbnail */
+    if (selectedThumbFile) {
+      try { thumbnailURL = await uploadToCloudinary(selectedThumbFile); } catch (e) { thumbnailURL = ""; }
+    }
+    if (!thumbnailURL) {
+      if (selectedMediaFile.type.startsWith("video/")) thumbnailURL = await generateVideoThumbnail16x9(selectedMediaFile);
+      else thumbnailURL = mediaURL;
+    }
     let finalType = selectedPostType; let finalTitle = title;
     if (remixOpt) {
       finalType = localStorage.getItem("nova_remix_source_type") === "short" ? "short" : "video";
@@ -1965,6 +2146,7 @@ function generateVideoThumbnail16x9(file) {
   });
 }
 
+/* ===== SHARE (FIXED) ===== */
 function buildShareLink(postId, type) { return location.origin + location.pathname + "?v=" + encodeURIComponent(postId) + "&type=" + (type === "shorts" ? "shorts" : "video"); }
 function sharePost(postId, type) {
   const post = currentPosts.find(p => p.id === postId); const url = buildShareLink(postId, type);
@@ -1990,18 +2172,36 @@ function shareTo(platform) {
 
 function readSharedParams() { const params = new URLSearchParams(location.search); const v = params.get("v"); if (!v) return null; return { postId: v, type: params.get("type") === "shorts" ? "shorts" : "video" }; }
 function handlePendingShared() {
-  if (!pendingShared) return; const { postId, type } = pendingShared; pendingShared = null;
-  const post = currentPosts.find(p => p.id === postId); if (!post) { showToast("Shared video not found"); return; }
-  switchTab("home"); if (type === "shorts" || post.type === "short") openShortsPlayer(post.id); else openWatchPage(post.id);
+  if (!pendingShared) return;
+  const { postId, type } = pendingShared;
+  /* Wait for posts to load */
+  let attempts = 0;
+  const tryOpen = () => {
+    attempts++;
+    const post = currentPosts.find(p => p.id === postId);
+    if (post) {
+      pendingShared = null;
+      switchTab("home");
+      if (type === "shorts" || post.type === "short") openShortsPlayer(post.id);
+      else openWatchPage(post.id);
+    } else if (attempts < 20) {
+      setTimeout(tryOpen, 500);
+    } else {
+      pendingShared = null;
+      showToast("Video not found");
+    }
+  };
+  tryOpen();
 }
 function closeAllSheets() {
   document.getElementById("bottomSheetOverlay").classList.remove("open");
   document.getElementById("watchInfoSheet").classList.remove("open");
   document.getElementById("shortsInfoSheet").classList.remove("open");
   document.getElementById("remixSheet").classList.remove("open");
-  document.getElementById("threeDotsSheet").classList.remove("open");
+  document.getElementById("editVideoSheet").classList.remove("open");
 }
 
+/* ===== ADS ===== */
 function showAd() {
   return new Promise(resolve => {
     adResolve = resolve; adActive = true;
@@ -2011,15 +2211,33 @@ function showAd() {
         '<h3 style="color:#c084fc;margin:0;">NovaPlayz Sponsored</h3>' +
         '<script type="text/javascript">atOptions={"key":"' + NOVA_ADS.bannerKey + '","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
         '<script type="text/javascript" src="' + NOVA_ADS.bannerScriptUrl + '"><\/script>' +
-        '<div style="margin-top:20px;"><a href="' + NOVA_ADS.directLink + '" target="_blank" style="background:#9333ea;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">Open Sponsored Link</a></div>' +
+        '<div style="margin-top:20px;"><a href="' + NOVA_ADS.directLink + '" target="_blank" onclick="window.parent.trackAdClick && window.parent.trackAdClick()" style="background:#9333ea;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">Open Sponsored Link</a></div>' +
       '</div></body></html>';
     frame.srcdoc = html;
     let remaining = NOVA_ADS.skipAfterSeconds || 5; skipBtn.disabled = true; skipBtn.textContent = "Skip in " + remaining;
     clearInterval(adTimer);
     adTimer = setInterval(() => { remaining--; if (remaining <= 0) { clearInterval(adTimer); skipBtn.disabled = false; skipBtn.textContent = "Skip"; } else skipBtn.textContent = "Skip in " + remaining; }, 1000);
     overlay.classList.add("open");
+    trackAdView();
   });
 }
+function trackAdView() {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  const name = localStorage.getItem("nova_channel_name_" + uid) || currentUser.displayName || "User";
+  db.collection("earnings").doc(uid).set({
+    channelName: name, authorName: name,
+    adViews: firebase.firestore.FieldValue.increment(1),
+    adClicks: firebase.firestore.FieldValue.increment(0)
+  }, { merge: true }).catch(() => {});
+}
+window.trackAdClick = function() {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  db.collection("earnings").doc(uid).set({
+    adClicks: firebase.firestore.FieldValue.increment(1)
+  }, { merge: true }).catch(() => {});
+};
 function skipAd() { if (document.getElementById("adSkipBtn").disabled) return; finishAd(); }
 function closeAdNow() { if (!adActive) return; finishAd(); }
 function finishAd() { clearInterval(adTimer); document.getElementById("adOverlay").classList.remove("open"); document.getElementById("adFrame").srcdoc = ""; adActive = false; const r = adResolve; adResolve = null; if (r) r(); }
@@ -2037,7 +2255,7 @@ loadShortAt = function (idx) {
   _origLoadShortAt(idx);
 };
 
-document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAllSheets(); closeCommentsDrawer(); closeShareSheet(); closeUploadModal(); closeMediaPicker(); closeAdNow(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAllSheets(); closeCommentsDrawer(); closeShareSheet(); closeUploadModal(); closeMediaPicker(); closeAdNow(); closeNotifications(); } });
 document.addEventListener("contextmenu", e => { if (e.target && e.target.tagName === "VIDEO") e.preventDefault(); });
 
 (function init() { const shared = readSharedParams(); if (shared) pendingShared = shared; auth.getRedirectResult().catch(() => {}); })();
