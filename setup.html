@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPlayz Setup</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#0a0414;color:#fff;min-height:100vh;padding:30px 20px}
+.box{max-width:500px;margin:0 auto}
+h1{font-size:22px;color:#c084fc;margin-bottom:10px}
+p{font-size:13px;color:#a78bfa;margin-bottom:20px;line-height:1.5}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.btn:disabled{opacity:.5}
+.log{background:rgba(255,255,255,.05);border-radius:10px;padding:14px;font-size:12px;color:#e0d5ff;line-height:1.6;margin-top:16px;white-space:pre-wrap;max-height:400px;overflow-y:auto}
+.ok{color:#2dd4bf}
+.err{color:#ff6b6b}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>NovaPlayz Setup</h1>
+  <p>Ye button dabao — saare Firestore collections apne aap ban jayenge. Ek baar hi karna hai.</p>
+  <button class="btn" id="setupBtn" onclick="runSetup()">🚀 Setup Karo</button>
+  <div class="log" id="log">Ready...</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAMdqt1GQWu9Zb52g-c4fgqrvCFJj9ur5Y",
+  authDomain: "my-repair-764cc.firebaseapp.com",
+  databaseURL: "https://my-repair-764cc-default-rtdb.firebaseio.com",
+  projectId: "my-repair-764cc",
+  storageBucket: "my-repair-764cc.firebasestorage.app",
+  messagingSenderId: "607316844118",
+  appId: "1:607316844118:web:567d51a0b67f73e2c325f7"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+function log(msg, cls) {
+  const l = document.getElementById("log");
+  l.innerHTML += '\n<span class="' + (cls || '') + '">' + msg + '</span>';
+  l.scrollTop = l.scrollHeight;
+}
+
+async function runSetup() {
+  const btn = document.getElementById("setupBtn");
+  btn.disabled = true; btn.textContent = "Setting up...";
+  document.getElementById("log").innerHTML = "Starting setup...\n";
+
+  /* Login */
+  if (!auth.currentUser) {
+    try {
+      log("Opening Google login...");
+      const provider = new firebase.auth.GoogleAuthProvider();
+      await auth.signInWithPopup(provider);
+      log("✅ Logged in as: " + auth.currentUser.email, "ok");
+    } catch (e) {
+      log("❌ Login failed: " + e.message, "err");
+      btn.disabled = false; btn.textContent = "🚀 Setup Karo";
+      return;
+    }
+  } else {
+    log("✅ Already logged in: " + auth.currentUser.email, "ok");
+  }
+
+  const uid = auth.currentUser.uid;
+  log("Your UID: " + uid, "ok");
+  log("");
+
+  const setupData = [
+    { col: "platformSettings", doc: "main", data: {
+      commissionPercent: 10, premiumPriceINR: 49, sponsoredPackageINR: 99,
+      adsEnabled: true, premiumEnabled: false, sponsoredEnabled: true, adminUid: uid
+    }},
+    { col: "sponsoredRequests", doc: "_init", data: { creatorId: "_init", videoId: "_init", status: "_init", budget: 0 }},
+    { col: "referrals", doc: "_init", data: { userId: "_init", code: "_init", referredCount: 0 }},
+    { col: "followers", doc: "_init", data: { followerId: "_init", followingId: "_init" }},
+    { col: "reports", doc: "_init", data: { reporterId: "_init", targetId: "_init", reason: "_init", status: "_init" }},
+    { col: "adminLogs", doc: "_init", data: { adminId: "_init", action: "_init", target: "_init" }},
+    { col: "premiumMembers", doc: "_init", data: { userId: "_init", plan: "_init" }},
+    { col: "contactMessages", doc: "_init", data: { name: "_init", email: "_init", message: "_init" }},
+    { col: "referralCampaigns", doc: "_init", data: { name: "_init", active: false }}
+  ];
+
+  for (const item of setupData) {
+    try {
+      await db.collection(item.col).doc(item.doc).set(item.data);
+      log("✅ " + item.col + " created");
+    } catch (e) {
+      log("❌ " + item.col + ": " + e.message, "err");
+    }
+  }
+
+  log("\n🎉 Setup complete! Sab collections ban gaye.");
+  btn.textContent = "✅ Done!";
+  btn.style.background = "#2dd4bf";
+}
+</script>
+</body>
+</html>
