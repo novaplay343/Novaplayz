@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPlayz Admin Panel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#0a0414;color:#fff;min-height:100vh;padding-bottom:40px}
+#lockScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:30px;text-align:center}
+.lock-icon{font-size:60px;color:#c084fc;margin-bottom:16px}
+.lock-title{font-size:24px;font-weight:800;color:#c084fc;margin-bottom:8px}
+.lock-sub{font-size:13px;color:#a78bfa;margin-bottom:30px}
+.lock-input{width:100%;max-width:320px;padding:14px 16px;margin-bottom:14px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.3);border-radius:12px;color:#fff;font-size:14px;outline:none}
+.lock-btn{width:100%;max-width:320px;padding:14px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+.lock-msg{margin-top:14px;color:#ff6b6b;font-size:13px}
+#panel{display:none;max-width:900px;margin:0 auto;padding:16px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(24,9,46,.96);border-radius:14px;margin-bottom:16px;border:1px solid rgba(192,132,252,.15)}
+.header-title{font-size:18px;font-weight:800;color:#c084fc}
+.header-actions{display:flex;gap:10px}
+.h-btn{padding:8px 14px;border-radius:10px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:rgba(192,132,252,.15);color:#c084fc}
+.h-btn.danger{background:rgba(255,46,77,.15);color:#ff2e4d}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.15);border-radius:12px;padding:12px}
+.stat-label{font-size:11px;color:#a78bfa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.stat-value{font-size:22px;font-weight:800;color:#fff}
+.stat-value.green{color:#2dd4bf}
+.stat-value.gold{color:#ffc400}
+.stat-value.red{color:#ff2e4d}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 16px;border-radius:10px;border:1px solid rgba(192,132,252,.2);background:rgba(255,255,255,.04);color:#a78bfa;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.active{background:rgba(147,51,234,.3);border-color:#c084fc;color:#c084fc}
+.search-box{width:100%;padding:12px 14px;margin-bottom:14px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:10px;color:#fff;font-size:13px;outline:none}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.12);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.item-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#c084fc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;overflow:hidden}
+.item-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-sub{font-size:11px;color:#a78bfa;margin-top:2px}
+.item-actions{display:flex;gap:6px}
+.mini-btn{padding:6px 10px;border-radius:8px;border:none;cursor:pointer;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
+.mini-btn.green{background:rgba(45,212,191,.15);color:#2dd4bf}
+.mini-btn.red{background:rgba(255,46,77,.15);color:#ff2e4d}
+.mini-btn.gold{background:rgba(255,196,0,.15);color:#ffc400}
+.status-badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:700;text-transform:uppercase}
+.status-pending{background:rgba(255,196,0,.15);color:#ffc400}
+.status-approved{background:rgba(45,212,191,.15);color:#2dd4bf}
+.status-rejected{background:rgba(255,46,77,.15);color:#ff2e4d}
+.empty{text-align:center;padding:40px 20px;color:rgba(255,255,255,.35)}
+.empty i{font-size:40px;margin-bottom:12px;color:rgba(192,132,252,.3);display:block}
+.empty p{font-size:13px}
+.settings-field{margin-bottom:14px;background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.12);border-radius:12px;padding:12px}
+.settings-label{font-size:12px;color:#c084fc;font-weight:600;margin-bottom:6px;display:block}
+.settings-input{width:100%;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:8px;color:#fff;font-size:14px;outline:none}
+.settings-btn{width:100%;padding:12px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div id="lockScreen">
+  <div class="lock-icon"><i class="fas fa-lock"></i></div>
+  <div class="lock-title">Admin Panel</div>
+  <div class="lock-sub">Enter your Admin UID to unlock</div>
+  <input type="text" id="adminUidInput" class="lock-input" placeholder="Admin UID">
+  <button class="lock-btn" onclick="unlockAdmin()">Unlock</button>
+  <div id="lockMsg" class="lock-msg"></div>
+</div>
+
+<div id="panel">
+  <div class="header">
+    <div class="header-title"><i class="fas fa-shield-alt"></i> NovaPlayz Admin</div>
+    <div class="header-actions">
+      <button class="h-btn" onclick="refreshAll()"><i class="fas fa-sync-alt"></i> Refresh</button>
+      <button class="h-btn danger" onclick="lockAdmin()"><i class="fas fa-lock"></i> Lock</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value" id="statUsers">0</div></div>
+    <div class="stat-card"><div class="stat-label">Total Videos</div><div class="stat-value" id="statVideos">0</div></div>
+    <div class="stat-card"><div class="stat-label">Pending Sponsored</div><div class="stat-value gold" id="statPendingSp">0</div></div>
+    <div class="stat-card"><div class="stat-label">Reports</div><div class="stat-value red" id="statReports">0</div></div>
+    <div class="stat-card"><div class="stat-label">Contact Msgs</div><div class="stat-value" id="statContact">0</div></div>
+    <div class="stat-card"><div class="stat-label">Total Novas</div><div class="stat-value gold" id="statNovas">0</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="users" onclick="switchTab('users')">👥 Users</button>
+    <button class="tab" data-tab="sponsored" onclick="switchTab('sponsored')">🎯 Sponsored</button>
+    <button class="tab" data-tab="reports" onclick="switchTab('reports')">⚠️ Reports</button>
+    <button class="tab" data-tab="contact" onclick="switchTab('contact')">📩 Contact</button>
+    <button class="tab" data-tab="settings" onclick="switchTab('settings')">⚙️ Settings</button>
+    <button class="tab" data-tab="logs" onclick="switchTab('logs')">📜 Logs</button>
+  </div>
+
+  <input type="text" id="searchInput" class="search-box" placeholder="Search..." oninput="renderTab()">
+
+  <div id="listContent" class="list"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAMdqt1GQWu9Zb52g-c4fgqrvCFJj9ur5Y",
+  authDomain: "my-repair-764cc.firebaseapp.com",
+  databaseURL: "https://my-repair-764cc-default-rtdb.firebaseio.com",
+  projectId: "my-repair-764cc",
+  storageBucket: "my-repair-764cc.firebasestorage.app",
+  messagingSenderId: "607316844118",
+  appId: "1:607316844118:web:567d51a0b67f73e2c325f7"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+/* ADMIN UID - apna UID daalo */
+const ADMIN_UID = "ZsZHoDiEu2S8UWDjpuwyFTN8Myu2";
+
+let currentTab = "users";
+let allUsers = [];
+let allVideos = [];
+let allSponsored = [];
+let allReports = [];
+let allContacts = [];
+let allNovas = [];
+let allLogs = [];
+let allPremium = [];
+let platformSettings = {};
+
+function unlockAdmin() {
+  const input = document.getElementById("adminUidInput").value.trim();
+  const msg = document.getElementById("lockMsg");
+  if (input === ADMIN_UID) {
+    localStorage.setItem("nova_admin_unlocked", "1");
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+    loadAllData();
+  } else {
+    msg.textContent = "Wrong UID! Check and try again.";
+  }
+}
+function lockAdmin() {
+  localStorage.removeItem("nova_admin_unlocked");
+  location.reload();
+}
+if (localStorage.getItem("nova_admin_unlocked") === "1") {
+  document.getElementById("lockScreen").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  loadAllData();
+}
+
+async function loadAllData() {
+  try {
+    const usersSnap = await db.collection("users").get();
+    allUsers = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allUsers = []; }
+
+  try {
+    const postsSnap = await db.collection("posts").get();
+    allVideos = postsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allVideos = []; }
+
+  try {
+    const spSnap = await db.collection("sponsoredRequests").get();
+    allSponsored = spSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allSponsored = []; }
+
+  try {
+    const repSnap = await db.collection("reports").get();
+    allReports = repSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allReports = []; }
+
+  try {
+    const conSnap = await db.collection("contactMessages").get();
+    allContacts = conSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allContacts = []; }
+
+  try {
+    const novaSnap = await db.collection("novas").get();
+    allNovas = novaSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allNovas = []; }
+
+  try {
+    const logSnap = await db.collection("adminLogs").get();
+    allLogs = logSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { allLogs = []; }
+
+  try {
+    const setDoc = await db.collection("platformSettings").doc("main").get();
+    platformSettings = setDoc.exists ? setDoc.data() : {};
+  } catch (e) { platformSettings = {}; }
+
+  updateStats();
+  renderTab();
+}
+
+function updateStats() {
+  document.getElementById("statUsers").textContent = allUsers.length;
+  document.getElementById("statVideos").textContent = allVideos.length;
+  const pending = allSponsored.filter(s => s.status === "pending").length;
+  document.getElementById("statPendingSp").textContent = pending;
+  document.getElementById("statReports").textContent = allReports.length;
+  document.getElementById("statContact").textContent = allContacts.length;
+  document.getElementById("statNovas").textContent = allNovas.length;
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelector('.tab[data-tab="' + tab + '"]').classList.add("active");
+  renderTab();
+}
+
+function renderTab() {
+  const list = document.getElementById("listContent");
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  list.innerHTML = "";
+
+  if (currentTab === "users") {
+    const filtered = allUsers.filter(u => {
+      const name = (u.channelName || u.displayName || "").toLowerCase();
+      return !query || name.includes(query);
+    });
+    if (!filtered.length) { list.innerHTML = '<div class="empty"><i class="fas fa-users"></i><p>No users found</p></div>'; return; }
+    filtered.forEach(u => {
+      const timeHrs = ((Number(u.totalTimeMs) || 0) / 3600000).toFixed(1);
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML =
+        '<div class="item-avatar">' + (u.dp ? '<img src="' + u.dp + '">' : getInitials(u.channelName || u.displayName || "U")) + '</div>' +
+        '<div class="item-info"><div class="item-name">' + escapeHTML(u.channelName || u.displayName || "Unknown") + '</div>' +
+        '<div class="item-sub">' + escapeHTML(u.handle || "@user") + ' · ' + timeHrs + 'h</div></div>' +
+        '<div class="item-actions"><button class="mini-btn red" onclick="suspendUser(\'' + u.id + '\')"><i class="fas fa-ban"></i> Ban</button></div>';
+      list.appendChild(item);
+    });
+  }
+
+  else if (currentTab === "sponsored") {
+    const filtered = allSponsored.filter(s => {
+      const name = (s.creatorName || "").toLowerCase();
+      return !query || name.includes(query);
+    });
+    if (!filtered.length) { list.innerHTML = '<div class="empty"><i class="fas fa-bullhorn"></i><p>No sponsored requests</p></div>'; return; }
+    filtered.forEach(s => {
+      const statusClass = "status-" + (s.status || "pending");
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML =
+        '<div class="item-avatar"><i class="fas fa-bullhorn"></i></div>' +
+        '<div class="item-info"><div class="item-name">' + escapeHTML(s.creatorName || "Creator") + '</div>' +
+        '<div class="item-sub">Video: ' + escapeHTML((s.videoId || "").slice(0, 12)) + '... · ₹' + (s.budget || 0) + ' · <span class="status-badge ' + statusClass + '">' + (s.status || "pending") + '</span></div></div>' +
+        (s.status === "pending" ?
+          '<div class="item-actions"><button class="mini-btn green" onclick="approveSponsored(\'' + s.id + '\', \'' + s.videoId + '\')"><i class="fas fa-check"></i> Approve</button><button class="mini-btn red" onclick="rejectSponsored(\'' + s.id + '\')"><i class="fas fa-times"></i> Reject</button></div>' : '');
+      list.appendChild(item);
+    });
+  }
+
+  else if (currentTab === "reports") {
+    if (!allReports.length) { list.innerHTML = '<div class="empty"><i class="fas fa-flag"></i><p>No reports</p></div>'; return; }
+    allReports.forEach(r => {
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML =
+        '<div class="item-avatar" style="background:#ff2e4d;"><i class="fas fa-exclamation-triangle"></i></div>' +
+        '<div class="item-info"><div class="item-name">Reported: ' + escapeHTML((r.targetId || "").slice(0, 12)) + '...</div>' +
+        '<div class="item-sub">' + escapeHTML(r.reason || "No reason") + '</div></div>' +
+        '<div class="item-actions"><button class="mini-btn red" onclick="deleteReport(\'' + r.id + '\')"><i class="fas fa-trash"></i></button></div>';
+      list.appendChild(item);
+    });
+  }
+
+  else if (currentTab === "contact") {
+    if (!allContacts.length) { list.innerHTML = '<div class="empty"><i class="fas fa-envelope"></i><p>No messages</p></div>'; return; }
+    allContacts.forEach(c => {
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML =
+        '<div class="item-avatar"><i class="fas fa-envelope"></i></div>' +
+        '<div class="item-info"><div class="item-name">' + escapeHTML(c.name || "Guest") + '</div>' +
+        '<div class="item-sub">' + escapeHTML(c.email || "") + ' · ' + escapeHTML((c.message || "").slice(0, 30)) + '...</div></div>';
+      list.appendChild(item);
+    });
+  }
+
+  else if (currentTab === "settings") {
+    list.innerHTML =
+      '<div class="settings-field"><label class="settings-label">Commission % (0-100)</label><input type="number" class="settings-input" id="setCommission" value="' + (platformSettings.commissionPercent || 10) + '"></div>' +
+      '<div class="settings-field"><label class="settings-label">Premium Price (₹)</label><input type="number" class="settings-input" id="setPremium" value="' + (platformSettings.premiumPriceINR || 49) + '"></div>' +
+      '<div class="settings-field"><label class="settings-label">Sponsored Package (₹)</label><input type="number" class="settings-input" id="setSponsored" value="' + (platformSettings.sponsoredPackageINR || 99) + '"></div>' +
+      '<div class="settings-field"><label class="settings-label">Ads Enabled</label><select class="settings-input" id="setAds"><option value="true"' + (platformSettings.adsEnabled !== false ? " selected" : "") + '>Yes</option><option value="false"' + (platformSettings.adsEnabled === false ? " selected" : "") + '>No</option></select></div>' +
+      '<button class="settings-btn" onclick="saveSettings()">Save Settings</button>';
+  }
+
+  else if (currentTab === "logs") {
+    if (!allLogs.length) { list.innerHTML = '<div class="empty"><i class="fas fa-history"></i><p>No logs</p></div>'; return; }
+    allLogs.slice().reverse().slice(0, 50).forEach(l => {
+      const item = document.createElement("div"); item.className = "item";
+      item.innerHTML =
+        '<div class="item-avatar"><i class="fas fa-history"></i></div>' +
+        '<div class="item-info"><div class="item-name">' + escapeHTML(l.action || "Action") + '</div>' +
+        '<div class="item-sub">' + escapeHTML(l.target || "") + ' · ' + formatDate(l.timestamp) + '</div></div>';
+      list.appendChild(item);
+    });
+  }
+}
+
+function getInitials(name) { if (!name) return "U"; return name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2); }
+function formatDate(ts) {
+  if (!ts) return "Just now";
+  let d; if (ts.toDate) d = ts.toDate(); else if (typeof ts === "number") d = new Date(ts); else d = new Date(ts);
+  if (isNaN(d.getTime())) return "Just now";
+  return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
+}
+function escapeHTML(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+
+async function approveSponsored(reqId, videoId) {
+  if (!confirm("Approve this sponsored request?")) return;
+  try {
+    await db.collection("sponsoredRequests").doc(reqId).update({ status: "approved", approvedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    if (videoId) {
+      await db.collection("posts").doc(videoId).update({ sponsored: true });
+    }
+    await db.collection("adminLogs").add({ adminId: ADMIN_UID, action: "Approved sponsored", target: reqId, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+    alert("Approved!");
+    loadAllData();
+  } catch (e) { alert("Error: " + e.message); }
+}
+async function rejectSponsored(reqId) {
+  if (!confirm("Reject this sponsored request?")) return;
+  try {
+    await db.collection("sponsoredRequests").doc(reqId).update({ status: "rejected" });
+    await db.collection("adminLogs").add({ adminId: ADMIN_UID, action: "Rejected sponsored", target: reqId, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+    alert("Rejected!");
+    loadAllData();
+  } catch (e) { alert("Error: " + e.message); }
+}
+async function deleteReport(reportId) {
+  try {
+    await db.collection("reports").doc(reportId).delete();
+    alert("Report dismissed!");
+    loadAllData();
+  } catch (e) { alert("Error: " + e.message); }
+}
+async function suspendUser(userId) {
+  if (!confirm("Suspend this user?")) return;
+  try {
+    await db.collection("users").doc(userId).update({ suspended: true });
+    await db.collection("adminLogs").add({ adminId: ADMIN_UID, action: "Suspended user", target: userId, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+    alert("User suspended!");
+    loadAllData();
+  } catch (e) { alert("Error: " + e.message); }
+}
+async function saveSettings() {
+  try {
+    await db.collection("platformSettings").doc("main").update({
+      commissionPercent: Number(document.getElementById("setCommission").value) || 10,
+      premiumPriceINR: Number(document.getElementById("setPremium").value) || 49,
+      sponsoredPackageINR: Number(document.getElementById("setSponsored").value) || 99,
+      adsEnabled: document.getElementById("setAds").value === "true"
+    });
+    alert("Settings saved!");
+    loadAllData();
+  } catch (e) { alert("Error: " + e.message); }
+}
+
+function refreshAll() { loadAllData(); }
+</script>
+</body>
+</html>
