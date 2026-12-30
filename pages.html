@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPlayz — Information</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html,body{background:#0a0414;color:#fff;min-height:100vh}
+body{background:linear-gradient(180deg,#2a0e5a 0%,#18092e 50%,#0a0414 100%);padding-bottom:40px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(24,9,46,.96);border-bottom:1px solid rgba(192,132,252,.15);position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,#c084fc,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.back-btn{width:36px;height:36px;border-radius:50%;background:rgba(192,132,252,.12);color:#c084fc;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.content{max-width:520px;margin:0 auto;padding:20px 16px}
+.page-title{font-size:24px;font-weight:800;color:#c084fc;margin-bottom:8px}
+.page-subtitle{font-size:13px;color:#a78bfa;margin-bottom:24px;line-height:1.5}
+.section{background:rgba(255,255,255,.04);border:1px solid rgba(192,132,252,.12);border-radius:14px;padding:16px;margin-bottom:14px}
+.section h3{font-size:15px;font-weight:700;color:#c084fc;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.section h3 i{font-size:13px;color:#ff2e4d}
+.section p{font-size:13px;color:#e0d5ff;line-height:1.6;margin-bottom:8px}
+.section p:last-child{margin-bottom:0}
+.section ul{list-style:none;padding-left:0}
+.section ul li{font-size:13px;color:#e0d5ff;line-height:1.6;padding-left:20px;position:relative;margin-bottom:6px}
+.section ul li::before{content:'•';position:absolute;left:6px;color:#c084fc;font-weight:700}
+.nav-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding-bottom:4px;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:8px 14px;border-radius:20px;border:1px solid rgba(192,132,252,.2);background:rgba(255,255,255,.04);color:#a78bfa;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.nav-tab.active{background:rgba(147,51,234,.3);border-color:#c084fc;color:#c084fc}
+.form-field{margin-bottom:14px}
+.form-label{font-size:12px;color:#c084fc;font-weight:600;margin-bottom:6px;display:block}
+.form-input{width:100%;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(192,132,252,.2);border-radius:10px;color:#fff;font-size:14px;outline:none;resize:vertical}
+.form-input:focus{border-color:#c084fc}
+.form-input::placeholder{color:rgba(255,255,255,.35)}
+.submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
+.footer{text-align:center;padding:20px;font-size:12px;color:#a78bfa}
+.footer a{color:#c084fc;text-decoration:none;margin:0 6px}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <button class="back-btn" onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i></button>
+  <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">NovaPlayz</div>
+  <div style="width:36px;"></div>
+</div>
+
+<div class="content">
+  <div class="nav-tabs">
+    <a class="nav-tab" href="?page=about" id="tab-about">About Us</a>
+    <a class="nav-tab" href="?page=contact" id="tab-contact">Contact</a>
+    <a class="nav-tab" href="?page=privacy" id="tab-privacy">Privacy</a>
+    <a class="nav-tab" href="?page=terms" id="tab-terms">Terms</a>
+    <a class="nav-tab" href="?page=community" id="tab-community">Community</a>
+    <a class="nav-tab" href="?page=copyright" id="tab-copyright">Copyright</a>
+    <a class="nav-tab" href="?page=help" id="tab-help">Help</a>
+    <a class="nav-tab" href="?page=advertise" id="tab-advertise">Advertise</a>
+  </div>
+  <div id="pageContent"></div>
+</div>
+
+<div class="footer">
+  <a href="?page=about">About</a> ·
+  <a href="?page=contact">Contact</a> ·
+  <a href="?page=privacy">Privacy</a> ·
+  <a href="?page=terms">Terms</a> ·
+  <a href="?page=community">Community</a> ·
+  <a href="?page=copyright">Copyright</a> ·
+  <a href="?page=help">Help</a> ·
+  <a href="?page=advertise">Advertise</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAMdqt1GQWu9Zb52g-c4fgqrvCFJj9ur5Y",
+  authDomain: "my-repair-764cc.firebaseapp.com",
+  databaseURL: "https://my-repair-764cc-default-rtdb.firebaseio.com",
+  projectId: "my-repair-764cc",
+  storageBucket: "my-repair-764cc.firebasestorage.app",
+  messagingSenderId: "607316844118",
+  appId: "1:607316844118:web:567d51a0b67f73e2c325f7"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const PAGES = {
+  about: {
+    title: "About NovaPlayz",
+    subtitle: "Watch. Create. Connect.",
+    sections: [
+      { icon: "fa-video", title: "What is NovaPlayz?", content: "NovaPlayz is a modern video sharing and creator platform that empowers users to share their videos, shorts, and creative content with the world. Whether you are a creator looking to build an audience or a viewer looking for entertaining content, NovaPlayz provides the tools and community you need." },
+      { icon: "fa-bolt", title: "Our Mission", content: "We believe everyone has a story to tell. NovaPlayz gives creators a fair, transparent, and rewarding platform where their content reaches the right audience." },
+      { icon: "fa-star", title: "What Makes Us Different", content: "", list: [
+        "Creator-first monetization with transparent earning dashboards",
+        "Unique Nova system (super-likes) to support creators",
+        "Remix feature to celebrate creative work",
+        "No algorithm manipulation — real engagement matters",
+        "Free to use — no hidden charges"
+      ]},
+      { icon: "fa-users", title: "Join the Community", content: "Whether you are a casual viewer, a hobbyist creator, or a professional content maker, NovaPlayz welcomes you. Upload your first video, follow creators you love, and become part of a growing community." }
+    ]
+  },
+  contact: {
+    title: "Contact Us",
+    subtitle: "We'd love to hear from you",
+    form: true,
+    sections: [
+      { icon: "fa-envelope", title: "Get in Touch", content: "Have questions, suggestions, or feedback? Fill out the form below and our team will respond within 24-48 hours." },
+      { icon: "fa-map-pin", title: "Reach Us", content: "Email: support@novaplayz.com\nBusiness: business@novaplayz.com" }
+    ]
+  },
+  privacy: {
+    title: "Privacy Policy",
+    subtitle: "Your privacy is important to us",
+    sections: [
+      { icon: "fa-user-shield", title: "Information We Collect", content: "", list: [
+        "Account information: name, email, profile photo (via Google Sign-In)",
+        "Content you create: videos, shorts, comments, likes",
+        "Device information: browser type, device type",
+        "Usage data: watch history, interactions, search queries"
+      ]},
+      { icon: "fa-database", title: "How We Use Your Information", content: "", list: [
+        "To provide and improve our services",
+        "To personalize your content feed",
+        "To communicate important updates",
+        "To prevent fraud and ensure security",
+        "To display relevant advertisements"
+      ]},
+      { icon: "fa-lock", title: "Data Storage & Security", content: "Your data is stored securely using Firebase Authentication and Firestore. Media files are stored using Cloudinary. Passwords are never stored — we use Google Sign-In only." },
+      { icon: "fa-cookie-bite", title: "Cookies & Local Storage", content: "We use localStorage to save your preferences (theme, saved settings). Third-party ad networks may use their own cookies." },
+      { icon: "fa-ad", title: "Advertisements", content: "NovaPlayz displays advertisements from third-party networks (Adsterra). These networks may collect non-personal data for ad targeting. Premium members enjoy an ad-free experience." },
+      { icon: "fa-user-check", title: "Your Rights", content: "You can delete your account anytime, request a copy of your data, or opt out of personalized ads. Contact us for any privacy-related requests." }
+    ]
+  },
+  terms: {
+    title: "Terms & Conditions",
+    subtitle: "Please read carefully",
+    sections: [
+      { icon: "fa-check-circle", title: "Acceptance of Terms", content: "By using NovaPlayz, you agree to these Terms & Conditions. If you do not agree, please do not use the platform." },
+      { icon: "fa-user", title: "Account & Usage", content: "", list: [
+        "You must be at least 13 years old to use NovaPlayz",
+        "You must provide accurate account information",
+        "You are responsible for your account security",
+        "One person, one account — multiple accounts prohibited"
+      ]},
+      { icon: "fa-copyright", title: "Content Ownership & Copyright", content: "", list: [
+        "You own the content you upload",
+        "By uploading, you grant NovaPlayz a license to display your content",
+        "You must not upload content that infringes on others' copyrights"
+      ]},
+      { icon: "fa-ban", title: "Prohibited Content", content: "", list: [
+        "Sexually explicit or adult content",
+        "Hate speech, violence, or harassment",
+        "Illegal content",
+        "Spam or fake engagement",
+        "Abusive language and offensive words",
+        "Content harmful to minors"
+      ]},
+      { icon: "fa-dollar-sign", title: "Monetization & Earnings", content: "NovaPlayz offers monetization features for creators. All earnings are subject to verification. We reserve the right to withhold payments in case of policy violations." },
+      { icon: "fa-gavel", title: "Termination", content: "We reserve the right to suspend or terminate accounts that violate these terms." }
+    ]
+  },
+  community: {
+    title: "Community Guidelines",
+    subtitle: "Help us build a positive community",
+    sections: [
+      { icon: "fa-heart", title: "Be Respectful", content: "Treat everyone with respect. No harassment, bullying, or hate speech." },
+      { icon: "fa-shield-alt", title: "Safety First", content: "Do not share personal information. Do not dox anyone." },
+      { icon: "fa-comment", title: "Comments & Interactions", content: "", list: [
+        "Constructive criticism is welcome — trolling is not",
+        "No spam comments or self-promotion",
+        "No abusive language",
+        "Report inappropriate comments"
+      ]},
+      { icon: "fa-video", title: "Content Standards", content: "", list: [
+        "No adult content",
+        "No copyrighted material without permission",
+        "No misleading thumbnails",
+        "No clickbait"
+      ]},
+      { icon: "fa-gavel", title: "Consequences", content: "Violations may result in: content removal, comment disabling, temporary suspension, or permanent ban." }
+    ]
+  },
+  copyright: {
+    title: "Copyright Policy",
+    subtitle: "We respect intellectual property",
+    sections: [
+      { icon: "fa-copyright", title: "Our Commitment", content: "NovaPlayz respects copyright laws and expects our users to do the same." },
+      { icon: "fa-balance-scale", title: "What is Copyright Infringement?", content: "Copyright infringement occurs when someone uses copyrighted material without permission. This includes re-uploading, copying, or distributing others' content without authorization." },
+      { icon: "fa-search", title: "Our Copyright Detection", content: "NovaPlayz has automated checks that identify duplicate content. Videos that match existing content will be blocked with a copyright notice." },
+      { icon: "fa-envelope", title: "How to Report Violation", content: "Email copyright@novaplayz.com with: your contact info, description of copyrighted work, URL of infringing content, good faith statement, and your signature." },
+      { icon: "fa-gavel", title: "Consequences", content: "", list: [
+        "First violation: Content removed + warning",
+        "Second violation: 7-day upload ban",
+        "Third violation: Permanent upload ban",
+        "Severe violations: Account termination"
+      ]}
+    ]
+  },
+  help: {
+    title: "Help & Support",
+    subtitle: "We're here to help",
+    sections: [
+      { icon: "fa-question-circle", title: "Frequently Asked Questions", content: "", list: [
+        "How do I upload a video? — Tap + icon in header, select media, publish",
+        "How do I create a short? — Choose 'Short' in upload, under 3 minutes",
+        "How do I get Novas? — Ask viewers to give you Novas",
+        "Why is my video not showing? — May take a moment, check copyright",
+        "How do I report a problem? — Contact support"
+      ]},
+      { icon: "fa-headset", title: "Technical Support", content: "Facing issues? Try: refresh page, clear cache, check internet, try different browser, then contact support." },
+      { icon: "fa-envelope", title: "Contact Support", content: "Email: support@novaplayz.com\nResponse time: 24-48 hours" },
+      { icon: "fa-lightbulb", title: "Feature Requests", content: "Have an idea? Email: feedback@novaplayz.com" }
+    ]
+  },
+  advertise: {
+    title: "Advertise With Us",
+    subtitle: "Reach your audience on NovaPlayz",
+    sections: [
+      { icon: "fa-bullhorn", title: "Why Advertise on NovaPlayz?", content: "NovaPlayz reaches an engaged audience of video creators and viewers.", list: [
+        "Targeted ad placements (home, videos, shorts)",
+        "Video promotion for creators",
+        "Sponsored content opportunities",
+        "Flexible budgets starting at ₹99"
+      ]},
+      { icon: "fa-ad", title: "Ad Options", content: "", list: [
+        "Home Banner Ads",
+        "In-Feed Ads",
+        "Shorts Ads",
+        "Sponsored Videos",
+        "Creator Promotions"
+      ]},
+      { icon: "fa-chart-line", title: "Pricing Plans", content: "", list: [
+        "Starter — ₹99 — 1 video promotion (7 days)",
+        "Growth — ₹499 — 3 promotions (30 days)",
+        "Business — ₹1999 — Unlimited + banner ads"
+      ]},
+      { icon: "fa-envelope", title: "Get Started", content: "Email: business@novaplayz.com" }
+    ]
+  }
+};
+
+function renderPage(pageKey) {
+  const page = PAGES[pageKey] || PAGES.about;
+  document.title = page.title + " — NovaPlayz";
+  document.getElementById("pageContent").innerHTML =
+    '<div class="page-title">' + page.title + '</div>' +
+    '<div class="page-subtitle">' + page.subtitle + '</div>' +
+    page.sections.map(s =>
+      '<div class="section">' +
+        '<h3><i class="fas ' + s.icon + '"></i> ' + s.title + '</h3>' +
+        (s.content ? '<p>' + s.content.replace(/\n/g, '<br>') + '</p>' : '') +
+        (s.list ? '<ul>' + s.list.map(item => '<li>' + item + '</li>').join('') + '</ul>' : '') +
+      '</div>'
+    ).join('') +
+    (page.form ? renderContactForm() : '');
+
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+  const tab = document.getElementById("tab-" + pageKey);
+  if (tab) tab.classList.add("active");
+}
+
+function renderContactForm() {
+  return '<div class="section">' +
+    '<h3><i class="fas fa-paper-plane"></i> Send a Message</h3>' +
+    '<div class="form-field"><label class="form-label">Name</label><input type="text" class="form-input" id="cfName" placeholder="Your name"></div>' +
+    '<div class="form-field"><label class="form-label">Email</label><input type="email" class="form-input" id="cfEmail" placeholder="your@email.com"></div>' +
+    '<div class="form-field"><label class="form-label">Subject</label><input type="text" class="form-input" id="cfSubject" placeholder="What is this about?"></div>' +
+    '<div class="form-field"><label class="form-label">Message</label><textarea class="form-input" id="cfMessage" rows="4" placeholder="Tell us more..."></textarea></div>' +
+    '<button class="submit-btn" onclick="submitContactForm()">Send Message</button>' +
+    '<div id="cfResult" style="margin-top:12px;font-size:13px;text-align:center;"></div>' +
+  '</div>';
+}
+
+async function submitContactForm() {
+  const name = document.getElementById("cfName").value.trim();
+  const email = document.getElementById("cfEmail").value.trim();
+  const subject = document.getElementById("cfSubject").value.trim();
+  const message = document.getElementById("cfMessage").value.trim();
+  const result = document.getElementById("cfResult");
+
+  if (!name || !email || !subject || !message) {
+    result.style.color = "#ff6b6b"; result.textContent = "Please fill all fields"; return;
+  }
+  result.style.color = "#a78bfa"; result.textContent = "Sending...";
+
+  try {
+    const uid = auth.currentUser ? auth.currentUser.uid : "guest";
+    await db.collection("contactMessages").add({
+      name, email, subject, message, userId: uid,
+      timestamp: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    result.style.color = "#2dd4bf";
+    result.textContent = "✅ Message sent! We will respond within 24-48 hours.";
+    document.getElementById("cfName").value = "";
+    document.getElementById("cfEmail").value = "";
+    document.getElementById("cfSubject").value = "";
+    document.getElementById("cfMessage").value = "";
+  } catch (e) {
+    result.style.color = "#ff6b6b";
+    result.textContent = "Error: " + e.message;
+  }
+}
+
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get("page") || "about";
+  renderPage(page);
+})();
+</script>
+</body>
+</html>
