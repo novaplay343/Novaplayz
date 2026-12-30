@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://novaplay343.github.io/Novaplayz/sitemap.xml
